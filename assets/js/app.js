@@ -18,7 +18,7 @@
     venueShort: '平湖 · 南海樽鲜',
     venueNote: '平湖市当湖街道胜利路温州商会大厦C幢',
     addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢',
-    amapUrl: 'https://uri.amap.com/navigation?to=121.028389,30.682851,%E5%B9%B3%E6%B9%96%E5%B8%82%E5%8D%97%E6%B5%B7%E6%A8%BD%E9%B2%9C%28%E6%B8%A9%E5%B7%9E%E5%95%86%E4%BC%9A%E5%A4%A7%E5%8E%A6%E5%BA%97%29&mode=car&policy=1&src=wedding-invitation&coordinate=gaode&callnative=1'
+    amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,%E5%B9%B3%E6%B9%96%E5%B8%82%E5%8D%97%E6%B5%B7%E6%A8%BD%E9%B2%9C%28%E6%B8%A9%E5%B7%9E%E5%95%86%E4%BC%9A%E5%A4%A7%E5%8E%A6%E5%BA%97%29&mode=car&policy=1&src=wedding-invitation&coordinate=gaode&callnative=1'
   };
 
   /* -------------------------------------------------------
