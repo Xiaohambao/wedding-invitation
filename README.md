@@ -12,6 +12,13 @@
 
 ![手机版首屏预览](preview.jpg)
 
+## 线上地址
+
+- **请柬页面（分享用）**：<https://xiaohambao.github.io/wedding-invitation/>
+- **GitHub 仓库**：<https://github.com/Xiaohambao/wedding-invitation>
+- 页面由 GitHub Pages 从 `master` 分支根目录自动构建；旧版请柬已保留在 `backup/old-invitation-2026-12-20` 分支。
+- 页面、照片、字体和音乐全部自托管，不依赖 Google Fonts、YouTube 等海外资源。GitHub Pages 在部分地区/运营商可能较慢；如发现打开不稳定，最稳妥的方式是绑定自己的域名并使用国内静态托管/CDN（需要域名与备案）。
+
 ---
 
 ## 打开方式

@@ -5,4 +5,4 @@ https://creativecommons.org/licenses/by/4.0/
 Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3
 
 Edits for this project: trimmed to 70.2 seconds, fade-in/fade-out added for looping,
-loudness adjusted, embedded cover art removed, re-encoded to 192 kbps MP3.
+loudness adjusted, embedded cover art removed, re-encoded to 128 kbps MP3.
