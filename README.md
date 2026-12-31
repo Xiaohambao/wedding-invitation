@@ -48,7 +48,7 @@ const CONFIG = {
   venueShort: '平湖 · 南海樽鲜',
   venueNote: '平湖市当湖街道胜利路温州商会大厦C幢',
   addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢',
-  amapUrl: 'https://uri.amap.com/navigation?to=121.028389,30.682851,...'
+  amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,...'
 };
 ```
 
@@ -64,9 +64,11 @@ const CONFIG = {
 
 ### 高德地图地址
 
-导航链接使用的坐标：`121.028389,30.682851`（GCJ-02 / 高德坐标），目的地名称：`平湖市南海樽鲜(温州商会大厦店)`。
+导航链接使用的坐标：`121.0225738,30.6778696`（GCJ-02 / 高德坐标），目的地名称：`平湖市南海樽鲜(温州商会大厦店)`。
 
-- 直接导航：`https://uri.amap.com/navigation?to=121.028389,30.682851,<URL编码后的店名>&mode=car&policy=1&src=wedding-invitation&coordinate=gaode&callnative=1`
+> 校准说明：此前使用的公开工商信息坐标属于百度坐标（BD-09），若直接当作高德 GCJ-02 坐标使用，会在平湖本地产生约 700 米的落点偏移。现已换算为正确的高德坐标，并与温州商会大厦 C 幢的地址信息交叉核对。
+
+- 直接导航：`https://uri.amap.com/navigation?to=121.0225738,30.6778696,<URL编码后的店名>&mode=car&policy=1&src=wedding-invitation&coordinate=gaode&callnative=1`
 - 移动端未填写起点时，高德默认以「我的位置」为起点；
 - 在手机上点击会唤起高德地图 App（未安装时打开高德网页版）；页面同时提供「复制地址」按钮，方便粘贴到地图或聊天里。
 - 若高德地图的落点与宴会厅入口有偏差，可在高德内搜索店名，或把 `CONFIG.amapUrl` 中的坐标替换为实际入口坐标。
