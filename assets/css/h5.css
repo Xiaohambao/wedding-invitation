@@ -1,0 +1,324 @@
+/* =========================================================
+   Mobile H5 skin — 480px phone-stage layout
+   Loaded after style.css. Every selector is scoped to body.h5
+   so this layer can safely make the mobile composition the
+   canonical composition at every screen size.
+   ========================================================= */
+
+html { background: #060c0a; }
+
+body.h5 {
+  --gutter: 22px;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #09120f;
+}
+
+/* Desktop / tablet preview stage: softly blurred photo backdrop */
+@media (min-width: 481px) {
+  body.h5::before {
+    content: "";
+    position: fixed;
+    inset: -5%;
+    z-index: -1;
+    background: url("../photos/2V5A3889.jpg") center / cover no-repeat;
+    filter: blur(34px) brightness(.33) saturate(.86);
+    transform: scale(1.12);
+    pointer-events: none;
+  }
+  body.h5::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 50% 10%, rgba(29, 55, 45, .62), transparent 56%),
+      linear-gradient(180deg, rgba(6, 12, 10, .28), rgba(6, 12, 10, .72));
+    pointer-events: none;
+  }
+}
+
+.h5 .site {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--ink);
+}
+@media (min-width: 481px) {
+  .h5 .site {
+    box-shadow: 0 0 0 1px rgba(197, 162, 105, .14), 0 0 110px rgba(0, 0, 0, .68);
+  }
+}
+
+/* ---------- header / progress ---------- */
+.h5 .site-header {
+  left: max(0px, calc(50% - 240px));
+  right: max(0px, calc(50% - 240px));
+  width: auto;
+  gap: 12px;
+  padding: 16px 18px;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+.h5 .site-header.is-scrolled {
+  top: 9px;
+  right: max(9px, calc(50% - 231px));
+  left: max(9px, calc(50% - 231px));
+  padding: 7px 10px 7px 12px;
+  border-color: rgba(213, 183, 129, .18);
+  border-radius: 999px;
+  background: rgba(9, 17, 14, .82);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .22);
+}
+.h5 .brand { gap: 9px; }
+.h5 .brand__seal { width: 34px; height: 34px; font-size: .92rem; }
+.h5 .brand__text b { font-size: .65rem; }
+.h5 .brand__text em { font-size: .49rem; }
+.h5 .nav, .h5 .header__date { display: none; }
+.h5 .header-actions { gap: 8px; }
+.h5 .music-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
+.h5 .music-btn__label { display: none; }
+
+.h5 .progress {
+  right: max(0px, calc(50% - 240px));
+  left: max(0px, calc(50% - 240px));
+}
+
+/* ---------- intro ---------- */
+.h5 .intro {
+  left: max(0px, calc(50% - 240px));
+  right: max(0px, calc(50% - 240px));
+}
+@media (min-width: 481px) {
+  .h5 .intro { box-shadow: 0 0 120px rgba(0, 0, 0, .7); }
+}
+.h5 .intro__frame { inset: 10px; }
+.h5 .intro__inner { width: 100%; gap: 14px; padding: 20px 12px; }
+.h5 .intro__eyebrow { font-size: .52rem; letter-spacing: .22em; }
+.h5 .intro__script { font-size: clamp(3rem, 16vw, 4.4rem); }
+.h5 .envelope { width: min(330px, calc(100vw - 64px)); margin-top: 2px; margin-bottom: 4px; }
+.h5 .intro__hint { gap: 8px; font-size: .66rem; letter-spacing: .16em; }
+.h5 .intro__hint span { width: 16px; }
+.h5 .intro__note { font-size: .6rem; letter-spacing: .16em; }
+.h5 .intro__skip { top: 20px; right: 22px; font-size: .66rem; }
+.h5 .intro__side { display: none; }
+
+/* ---------- hero ---------- */
+.h5 .hero {
+  min-height: max(100vh, 640px);
+  min-height: max(100svh, 640px);
+  background: #0c1713;
+}
+.h5 .hero__media {
+  inset: -2.2%;
+  width: auto;
+  overflow: hidden;
+  transform: translate3d(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 5px), 0);
+}
+.h5 .hero__media::after {
+  background:
+    linear-gradient(180deg, rgba(5, 11, 9, .58) 0%, rgba(5, 11, 9, .14) 29%, transparent 45%, rgba(5, 11, 9, .16) 64%, rgba(5, 11, 9, .9) 100%),
+    linear-gradient(90deg, rgba(4, 10, 8, .38) 0%, transparent 45%);
+}
+.h5 .hero__veil { background: radial-gradient(ellipse at 50% 45%, transparent 52%, rgba(3, 8, 6, .34) 100%); }
+.h5 .hero__img { object-position: center 44%; }
+.h5 .hero__frame { inset: 10px; }
+.h5 .hero__content {
+  width: 100%;
+  max-width: none;
+  min-height: max(100vh, 640px);
+  min-height: max(100svh, 640px);
+  padding: 94px var(--gutter) 24px;
+}
+.h5 .hero__eyebrow { gap: 12px; font-size: .52rem; letter-spacing: .19em; }
+.h5 .hero__eyebrow::before { width: 28px; }
+.h5 .hero__center { margin-top: 12px; max-width: none; }
+.h5 .hero__script { font-size: clamp(2.25rem, 10.7vw, 2.95rem); }
+.h5 .hero__title { font-size: clamp(3.25rem, 16.2vw, 4.8rem); line-height: 1.07; }
+.h5 .hero__divider { width: 66%; margin-top: 20px; }
+.h5 .hero__couple { margin-top: 12px; font-size: .9rem; letter-spacing: .24em; }
+.h5 .hero__footer { gap: 14px; padding-top: 24px; }
+.h5 .hero__date { gap: .3rem; }
+.h5 .hero__date strong { font-size: 1.55rem; }
+.h5 .hero__date span { font-size: .66rem; letter-spacing: .12em; }
+.h5 .hero__date small { font-size: .58rem; letter-spacing: .24em; }
+.h5 .hero__vertical { display: none; }
+.h5 .scroll-cue { gap: 0; padding: 4px; font-size: 0; }
+.h5 .scroll-cue__line { height: 42px; }
+
+/* ---------- shared section typography ---------- */
+.h5 .section-title { font-size: clamp(2.15rem, 9.8vw, 3.2rem); line-height: 1.36; }
+.h5 .invitation__intro .section-title,
+.h5 .story__copy .section-title { font-size: clamp(2.15rem, 9.8vw, 3.1rem); }
+
+/* ---------- 01 invitation letter ---------- */
+.h5 .invitation { padding: 82px 0 84px; }
+.h5 .invitation__ghost { top: 1%; left: -10%; font-size: clamp(11rem, 55vw, 16rem); }
+.h5 .invitation__grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+.h5 .invitation__intro { align-self: auto; }
+.h5 .rings-art { width: min(230px, 60%); margin-top: 28px; }
+.h5 .invitation__aside-note { margin-top: 16px; }
+.h5 .invitation__letter p:not(.invitation__salute) { line-height: 2.05; text-align: left; }
+.h5 .signature { flex-wrap: wrap; justify-content: flex-start; margin-top: 30px; }
+.h5 .seal-mini { width: 42px; height: 42px; font-size: 1.05rem; }
+
+/* ---------- 02 story ---------- */
+.h5 .story { padding: 76px 0 98px; }
+.h5 .story__grid { grid-template-columns: minmax(0, 1fr); gap: 50px; }
+.h5 .story__copy { order: 0; padding-top: 0; }
+.h5 .story__lead { margin-top: 24px; font-size: 1.04rem; }
+.h5 .story__text { font-size: .93rem; line-height: 2.05; }
+.h5 .story__media { order: 1; width: 100%; max-width: none; margin: 0; padding: 0 0 0 5%; }
+.h5 .story__caption { right: 0; bottom: -18px; padding: 11px 16px 10px; }
+.h5 .story__caption small { font-size: 1.35rem; }
+
+/* ---------- 03 details ---------- */
+.h5 .details { padding: 82px 0 88px; }
+.h5 .details__head { margin-bottom: 46px; }
+.h5 .details__grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+.h5 .when__kicker { font-size: .65rem; letter-spacing: .24em; }
+.h5 .when__date { margin-top: 12px; font-size: clamp(5.4rem, 25vw, 7.4rem); }
+.h5 .when__weekday { gap: .4em; margin-top: 20px; font-size: .86rem; letter-spacing: .1em; }
+.h5 .when__rule { margin: 22px 0; }
+.h5 .when__time { font-size: .86rem; line-height: 1.9; letter-spacing: .08em; }
+.h5 .countdown { margin-top: 28px; }
+.h5 .countdown__label { margin-bottom: 12px; font-size: .7rem; letter-spacing: .24em; }
+.h5 .countdown__grid { gap: 7px; max-width: none; }
+.h5 .countdown__unit { padding: 12px 4px 10px; }
+.h5 .countdown__unit strong { font-size: 1.8rem; }
+.h5 .countdown__unit small { font-size: .6rem; letter-spacing: .16em; }
+.h5 .when__actions { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 30px; }
+.h5 .when__actions .btn { width: 100%; }
+.h5 .invite-card { justify-self: start; width: 100%; max-width: none; padding: 37px 24px 33px; --tilt-rotate: .8deg; }
+.h5 .invite-card__date { font-size: clamp(1.34rem, 5vw, 1.55rem); }
+.h5 .invite-card__week { font-size: .7rem; letter-spacing: .1em; }
+.h5 .invite-card__text { font-size: .94rem; }
+.h5 .invite-card__small { font-size: .82rem; letter-spacing: .24em; }
+.h5 .invite-card__seal { width: 56px; height: 56px; margin-top: 22px; font-size: 1.4rem; }
+.h5 .details__info { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
+.h5 .info-item { gap: 14px; padding: 22px 4px; }
+.h5 .info-item + .info-item::before {
+  top: 0;
+  right: 12%;
+  bottom: auto;
+  left: 12%;
+  width: auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(213, 181, 124, .24), transparent);
+}
+.h5 .info-item__icon { width: 38px; height: 38px; }
+.h5 .info-item strong { font-size: .98rem; line-height: 1.75; }
+.h5 .info-item p { font-size: .75rem; line-height: 1.85; }
+.h5 .info-item--link { transition: background-color .35s ease; }
+.h5 .info-item--link:hover { background: rgba(197, 162, 105, .055); }
+.h5 .info-item--link strong { display: inline-flex; align-items: center; gap: 7px; color: var(--gold-light); }
+.h5 .info-link .icon { width: 1em; height: 1em; }
+.copy-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 3px 9px;
+  border: 1px solid rgba(213, 181, 124, .3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .025);
+  font-family: var(--font-cn);
+  font-size: .66rem;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  color: var(--gold-light);
+  vertical-align: middle;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.copy-address .icon { width: .95em; height: .95em; }
+.copy-address:hover { border-color: rgba(213, 181, 124, .65); background: rgba(197, 162, 105, .12); color: #f2e1c5; }
+
+/* ---------- 04 moments ---------- */
+.h5 .moments { padding: 82px 0 92px; }
+.h5 .moments__head { display: block; margin-bottom: 44px; }
+.h5 .moments__desc { max-width: 430px; margin-top: 22px; padding-bottom: 0; font-size: .84rem; }
+.h5 .gallery { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 32px; }
+.h5 .gallery__item--a { grid-column: 1; grid-row: auto; aspect-ratio: 4 / 5; }
+.h5 .gallery__side {
+  grid-column: 1;
+  grid-row: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 32px;
+  padding-top: 0;
+}
+.h5 .gallery__item--b { width: 100%; aspect-ratio: 4 / 5; }
+.h5 .gallery__stamp { align-self: center; order: 2; width: 128px; margin: 0 auto; }
+.h5 .gallery__caption strong { font-size: 1rem; }
+.h5 .gallery__quote { grid-column: 1; grid-row: auto; justify-self: start; max-width: none; padding-top: 28px; text-align: left; }
+.h5 .gallery__quote::before { right: auto; left: 0; }
+.h5 .gallery__quote p { font-size: 1.12rem; }
+
+/* ---------- 05 finale ---------- */
+.h5 .finale { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.h5 .finale__copy { padding: 78px var(--gutter) 58px; }
+.h5 .finale__script { margin-top: 20px; font-size: clamp(2rem, 10vw, 2.8rem); }
+.h5 .finale__title { font-size: clamp(2.95rem, 15.2vw, 4.6rem); }
+.h5 .finale__text { margin-top: 22px; font-size: .9rem; line-height: 2.05; }
+.h5 .finale__date { gap: 10px; margin-top: 24px; font-size: .78rem; }
+.h5 .finale__date span:first-child { font-size: 1.25em; }
+.h5 .finale__actions { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 30px; }
+.h5 .finale__actions .btn { width: 100%; }
+.h5 .finale__media { aspect-ratio: 4 / 5; min-height: 0; }
+.h5 .finale__media img { inset: -5% 0; height: 110%; object-position: center 48%; }
+.h5 .finale__frame { inset: 12px; }
+.h5 .finale__caption { bottom: 32px; left: 23px; }
+.h5 .finale__caption strong { font-size: .8rem; }
+.h5 .finale__ghost { font-size: clamp(5rem, 20vw, 7rem); }
+
+/* ---------- footer ---------- */
+.h5 .footer { padding: 54px 0 30px; }
+.h5 .footer__names { font-size: .86rem; }
+.footer__music {
+  max-width: 360px;
+  margin: 18px auto 0;
+  font-family: var(--font-en);
+  font-size: .6rem;
+  line-height: 1.85;
+  letter-spacing: .06em;
+  color: rgba(244, 237, 226, .36);
+  text-align: center;
+}
+.footer__music a {
+  color: rgba(231, 210, 170, .58);
+  border-bottom: 1px solid rgba(213, 181, 124, .22);
+  transition: color .3s ease, border-color .3s ease;
+}
+.footer__music a:hover { color: var(--gold-light); border-color: rgba(213, 181, 124, .55); }
+
+.h5 .toast { max-width: min(88vw, 400px); }
+
+/* ---------- small phones ---------- */
+@media (max-width: 390px) {
+  .h5 .hero__title { font-size: clamp(2.95rem, 15.2vw, 3.85rem); }
+  .h5 .hero__eyebrow::before { display: none; }
+  .h5 .section-title,
+  .h5 .invitation__intro .section-title,
+  .h5 .story__copy .section-title { font-size: clamp(2rem, 9.3vw, 2.8rem); }
+  .h5 .finale__title { font-size: clamp(2.8rem, 14.2vw, 4.2rem); }
+  .h5 .countdown__unit strong { font-size: 1.6rem; }
+  .h5 .invite-card { padding-left: 20px; padding-right: 20px; }
+  .h5 .copy-address { margin-top: 4px; margin-left: 0; }
+}
+
+@media (max-width: 340px) {
+  .h5 .brand__text { display: none; }
+  .h5 .hero__title { font-size: 2.9rem; }
+  .h5 .section-title,
+  .h5 .invitation__intro .section-title,
+  .h5 .story__copy .section-title { font-size: 1.95rem; }
+  .h5 .finale__title { font-size: 2.7rem; }
+  .h5 .countdown__unit strong { font-size: 1.45rem; }
+  .h5 .invite-card__date { font-size: 1.18rem; letter-spacing: .02em; }
+}

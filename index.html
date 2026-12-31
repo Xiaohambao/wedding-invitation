@@ -1,512 +1,475 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#8C1A24">
-<title>婚礼邀请函 · 周晨涛 ♥ 杜镓妍</title>
-<style>
-/* ============================================================
-   婚礼电子请柬 · 手机竖屏版
-   修改信息请到文件末尾脚本中的 CONFIG 配置区
-   照片放在 photos 子文件夹：photo1.jpg ~ photo9.jpg（由原图自动压缩生成）
-   背景音乐放在同目录下：music.mp3
-   ============================================================ */
-:root {
-  --red: #A6232E;        /* 主红 */
-  --red-deep: #6B0F1A;   /* 深红（封面底色） */
-  --gold: #C9A063;       /* 描金 */
-  --gold-light: #E8D5AC;
-  --cream: #FBF4E8;      /* 米色背景 */
-  --card: #FFFDF8;
-  --ink: #4A2E2A;
-  --ink-soft: #8A6D5F;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  background: var(--red-deep);
-  color: var(--ink);
-  overflow: hidden;               /* 封面开启前禁止滚动 */
-}
-body.opened { overflow: auto; }
-
-/* ---------- 手机卡片容器 ---------- */
-.wrap { display: none; max-width: 480px; margin: 0 auto; background: var(--cream); position: relative; min-height: 100dvh; }
-body.opened .wrap { display: block; }
-
-/* ---------- 封面 ---------- */
-#cover {
-  position: fixed; inset: 0; z-index: 100;
-  background: radial-gradient(120% 90% at 50% 0%, #9A2430 0%, var(--red-deep) 70%);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  transition: transform .9s cubic-bezier(.7,0,.3,1), opacity .9s;
-  height: 100dvh;
-}
-body.opened #cover { transform: translateY(-101%); opacity: .6; pointer-events: none; }
-.cover-xi {
-  width: 96px; height: 96px; border-radius: 50%;
-  border: 2px solid var(--gold); box-shadow: 0 0 0 6px rgba(201,160,99,.25), inset 0 0 0 4px rgba(201,160,99,.15);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 48px; color: var(--gold); font-weight: bold;
-  animation: xiFloat 3s ease-in-out infinite;
-}
-@keyframes xiFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.cover-en { color: var(--gold-light); letter-spacing: .5em; margin: 26px 0 8px; font-size: 13px; text-indent: .5em; }
-.cover-title { color: #fff; font-size: 34px; letter-spacing: .35em; text-indent: .35em; margin-bottom: 22px; }
-.cover-names { color: #fff; font-size: 17px; letter-spacing: .12em; margin-bottom: 8px; }
-.cover-names b { color: var(--gold-light); font-weight: 600; margin: 0 8px; }
-.cover-date { color: rgba(255,255,255,.85); font-size: 13px; letter-spacing: .2em; text-indent: .2em; }
-.cover-open {
-  margin-top: 48px; padding: 12px 34px; border-radius: 30px;
-  border: 1px solid var(--gold); color: var(--gold); background: transparent;
-  font-family: inherit; font-size: 15px; letter-spacing: .3em; text-indent: .3em;
-  cursor: pointer; animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(201,160,99,.45); } 50% { box-shadow: 0 0 0 10px rgba(201,160,99,0); } }
-.cover-hint { position: absolute; bottom: 40px; color: rgba(255,255,255,.5); font-size: 12px; letter-spacing: .25em; z-index: 1; }
-.cover-bg { position: absolute; inset: 0; background-size: cover; background-position: center;
-  filter: blur(14px) brightness(.42); transform: scale(1.2); }
-#cover > *:not(.cover-bg):not(.cover-hint) { position: relative; z-index: 1; }
-
-/* ---------- 首屏 ---------- */
-.hero { text-align: center; padding: 74px 24px 40px; position: relative; overflow: hidden;
-  background: linear-gradient(180deg, #A6232E 0%, #8C1A24 55%, var(--cream) 100%); }
-.hero-xi { font-size: 26px; color: var(--gold); border: 1.5px solid var(--gold); width: 52px; height: 52px;
-  line-height: 50px; margin: 0 auto 18px; border-radius: 50%; }
-.hero-title { color: #fff; font-size: 26px; letter-spacing: .4em; text-indent: .4em; margin-bottom: 20px; }
-.hero-names { color: #fff; font-size: 22px; }
-.hero-names b { color: var(--gold-light); font-weight: 600; margin: 0 10px; font-size: 16px; }
-.hero-info { color: rgba(255,255,255,.9); font-size: 14px; line-height: 2; margin-top: 20px; letter-spacing: .08em; }
-.hero-scroll { color: rgba(255,255,255,.75); font-size: 12px; margin-top: 26px; animation: bounce 1.8s infinite; }
-@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-
-/* ---------- 通用卡片 ---------- */
-section { padding: 0 20px; }
-.card {
-  position: relative; background: var(--card); border-radius: 14px;
-  padding: 34px 22px; margin-bottom: 20px; text-align: center;
-  border: 1px solid rgba(201,160,99,.55);
-  box-shadow: 0 6px 24px rgba(107,15,26,.08);
-}
-.card::before {                       /* 内层细金框，中式双线 */
-  content: ""; position: absolute; inset: 5px; border: 1px solid rgba(201,160,99,.35); border-radius: 10px; pointer-events: none;
-}
-.sec-title { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 22px; }
-.sec-title::before, .sec-title::after { content: ""; height: 1px; width: 46px; background: linear-gradient(90deg, transparent, var(--gold)); }
-.sec-title::after { background: linear-gradient(90deg, var(--gold), transparent); }
-.sec-title span { color: var(--red); font-size: 18px; letter-spacing: .3em; text-indent: .3em; }
-
-/* ---------- 邀请语 + 倒计时 ---------- */
-.invite-text { color: var(--ink); font-size: 15px; line-height: 2.1; }
-.invite-text em { font-style: normal; color: var(--red); font-weight: 600; }
-.countdown { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
-.cd-item { background: var(--red); border-radius: 10px; min-width: 58px; padding: 10px 6px; }
-.cd-item b { display: block; color: #fff; font-size: 24px; font-family: "Georgia", serif; }
-.cd-item span { color: rgba(255,255,255,.8); font-size: 11px; letter-spacing: .15em; }
-.cd-label { margin-top: 14px; color: var(--ink-soft); font-size: 12px; letter-spacing: .2em; }
-
-/* ---------- 时间地点 ---------- */
-.info-grid { display: flex; flex-direction: column; gap: 14px; }
-.info-row { display: flex; align-items: center; gap: 14px; text-align: left; }
-.info-ic {
-  flex: none; width: 44px; height: 44px; border-radius: 50%;
-  background: rgba(166,35,46,.08); border: 1px solid rgba(201,160,99,.5);
-  display: flex; align-items: center; justify-content: center; font-size: 20px;
-}
-.info-txt b { display: block; font-size: 15px; color: var(--red); margin-bottom: 3px; }
-.info-txt p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
-.btn {
-  display: inline-block; margin-top: 22px; padding: 11px 38px; border-radius: 28px;
-  background: linear-gradient(135deg, #B03A44, var(--red)); color: #fff; text-decoration: none;
-  font-size: 14px; letter-spacing: .25em; text-indent: .25em;
-  box-shadow: 0 4px 14px rgba(166,35,46,.35);
-}
-.btn:active { transform: scale(.97); }
-
-/* ---------- 流程时间轴 ---------- */
-.timeline { position: relative; padding-left: 8px; }
-.tl-item { display: flex; gap: 16px; text-align: left; padding-bottom: 22px; position: relative; }
-.tl-item:last-child { padding-bottom: 0; }
-.tl-item::before { content: ""; position: absolute; left: 44px; top: 42px; bottom: 0; width: 1px;
-  background: linear-gradient(180deg, rgba(201,160,99,.7), rgba(201,160,99,.15)); }
-.tl-item:last-child::before { display: none; }
-.tl-time { flex: none; width: 74px; padding-top: 8px; text-align: center; }
-.tl-time b { display: block; font-size: 16px; color: var(--red); font-family: Georgia, serif; }
-.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); margin: 4px auto 0;
-  box-shadow: 0 0 0 3px rgba(201,160,99,.2); position: relative; z-index: 1; }
-.tl-body { background: rgba(166,35,46,.05); border-radius: 10px; padding: 12px 16px; flex: 1; }
-.tl-body b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 4px; }
-.tl-body p { color: var(--ink-soft); font-size: 12px; }
-
-/* ---------- 照片墙 ---------- */
-.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-items: start; }
-.photo { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 3/4; background: #F3E7D5; }
-.photo.landscape { aspect-ratio: 3/2; }   /* 横版照片按 3:2 显示，不裁切 */
-.photo.wide { grid-column: span 2; }      /* 最后一张横版通栏大图收尾 */
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-.photo.empty img { display: none; }
-.photo .tip { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-  flex-direction: column; gap: 6px; color: var(--ink-soft); font-size: 12px; }
-.photo.empty .tip { display: flex; }
-.photo .tip::before { content: "🖼️"; font-size: 22px; }
-
-/* ---------- 我们的故事 ---------- */
-.story-item { display: flex; gap: 14px; text-align: left; margin-bottom: 16px; }
-.story-date { flex: none; width: 76px; background: var(--red); color: #fff; border-radius: 10px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 4px; }
-.story-date b { font-size: 14px; letter-spacing: .1em; }
-.story-date span { font-size: 11px; opacity: .85; }
-.story-txt { flex: 1; padding-top: 2px; }
-.story-txt b { display: block; font-size: 14px; color: var(--red); margin-bottom: 4px; }
-.story-txt p { font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
-
-/* ---------- 回执按钮 ---------- */
-.contact { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.c-btn { flex: 1; min-width: 118px; padding: 13px 10px; border-radius: 12px; text-decoration: none;
-  border: 1px solid rgba(201,160,99,.6); background: #fff; cursor: pointer; font-family: inherit; }
-.c-btn b { display: block; color: var(--red); font-size: 14px; margin-bottom: 2px; }
-.c-btn span { color: var(--ink-soft); font-size: 11px; }
-.c-btn:active { background: rgba(166,35,46,.06); }
-.rsvp-note { margin-top: 18px; font-size: 12px; color: var(--ink-soft); line-height: 1.9; }
-
-/* ---------- 页脚 ---------- */
-footer { text-align: center; padding: 26px 20px 48px; color: rgba(255,255,255,.75); font-size: 12px; line-height: 2; }
-footer b { color: var(--gold-light); font-size: 14px; letter-spacing: .2em; }
-
-/* ---------- 飘落花瓣 ---------- */
-#petals { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
-.petal { position: absolute; top: -40px; color: rgba(201,160,99,.55); font-size: 16px;
-  animation: fall linear infinite; }
-@keyframes fall {
-  0%   { transform: translateY(-5vh) rotate(0deg); opacity: 0; }
-  8%   { opacity: 1; }
-  100% { transform: translateY(108vh) rotate(660deg); opacity: .25; }
-}
-
-/* ---------- 音乐按钮 ---------- */
-#musicBtn {
-  position: fixed; top: 14px; right: 14px; z-index: 90; width: 42px; height: 42px; border-radius: 50%;
-  border: 1px solid var(--gold); background: rgba(107,15,26,.75); color: var(--gold);
-  font-size: 18px; cursor: pointer; backdrop-filter: blur(4px); display: none;
-}
-body.opened #musicBtn { display: block; }
-#musicBtn.playing { animation: spin 3s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ---------- 提示条 ---------- */
-#toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%) translateY(20px);
-  background: rgba(74,46,42,.92); color: #fff; font-size: 13px; padding: 10px 22px; border-radius: 24px;
-  opacity: 0; transition: .35s; z-index: 99; pointer-events: none; max-width: 82%; text-align: center; }
-#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* ---------- 进场动效 ---------- */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1613">
+  <title>周晨涛 &amp; 杜镓妍 · 婚礼请柬</title>
+  <meta name="description" content="2027年2月21日，平湖市南海樽鲜（温州商会大厦店），诚邀您共赴周晨涛与杜镓妍的婚礼。">
+  <meta property="og:title" content="周晨涛 &amp; 杜镓妍 · 婚礼请柬">
+  <meta property="og:description" content="2027年2月21日，平湖市南海樽鲜（温州商会大厦店），诚邀您共赴我们的婚礼。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:alt" content="周晨涛与杜镓妍的婚礼请柬">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/photos/2V5A3619.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="assets/fonts/noto.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/h5.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript>
+    <style>
+      .intro, .fx-canvas, .cursor-glow, .progress { display: none !important; }
+      .site-header, .hero__enter, .hero__title .char, .reveal, .reveal-img, .split-heading .char { opacity: 1 !important; transform: none !important; clip-path: none !important; visibility: visible !important; }
+      .site-header { position: absolute !important; }
+      .hero__img { animation: none !important; transform: scale(1.04); }
+      .rings-art .ring { stroke-dashoffset: 0 !important; }
+      .rings-art .ring__star { opacity: .68 !important; transform: scale(.72) !important; }
+      .countdown, .when__actions, .finale__actions, .music-btn { display: none !important; }
+    </style>
+  </noscript>
 </head>
-<body>
+<body class="h5">
+  <!-- 图标 -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="i-rings" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+    <symbol id="i-navigation" viewBox="0 0 24 24"><path d="M3.2 11 21 4l-6.6 17-2.7-7.2L3.2 11Z"/><path d="M11.7 13.8 21 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  </svg>
 
-<!-- 封面 -->
-<div id="cover">
-  <div class="cover-bg" id="coverBg"></div>
-  <div class="cover-xi">囍</div>
-  <div class="cover-en">WEDDING INVITATION</div>
-  <div class="cover-title">婚礼邀请函</div>
-  <div class="cover-names"><span id="coverGroom">周晨涛</span><b>♥</b><span id="coverBride">杜镓妍</span></div>
-  <div class="cover-date" id="coverDate">2026年12月20日</div>
-  <button class="cover-open" onclick="openInvite()">点 击 开 启</button>
-  <div class="cover-hint">诚邀您见证我们的幸福时刻</div>
-</div>
+  <!-- 飘落花瓣画布 -->
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
-<!-- 主内容 -->
-<div class="wrap">
-
-  <!-- 首屏 -->
-  <header class="hero">
-    <div class="hero-xi">囍</div>
-    <h1 class="hero-title">婚礼邀请函</h1>
-    <p class="hero-names"><span id="heroGroom">周晨涛</span><b>&</b><span id="heroBride">杜镓妍</span></p>
-    <p class="hero-info">
-      <span id="heroDate">2026年12月20日 · 星期日</span><br>
-      农历 <span id="heroLunar">十一月初五</span> ｜ <span id="heroTime">11:08</span> 吉时开席<br>
-      <span id="heroVenue">平湖市南海樽鲜(温州商会大厦店) · 3楼 牡丹厅</span>
-    </p>
-    <p class="hero-scroll">▼ 向上滑动 · 查看详情</p>
-  </header>
-
-  <!-- 邀请语 + 倒计时 -->
-  <section>
-    <div class="card reveal">
-      <div class="sec-title"><span>诚 挚 邀 请</span></div>
-      <p class="invite-text" id="inviteText">
-        谨定于 <em>2026年12月20日（农历十一月初五）</em><br>
-        为 <em>周晨涛</em> 先生 与 <em>杜镓妍</em> 女士<br>
-        举行结婚典礼，敬备喜筵，恭候您与家人的光临。
-      </p>
-      <div class="countdown" id="countdown">
-        <div class="cd-item"><b id="cdD">--</b><span>天</span></div>
-        <div class="cd-item"><b id="cdH">--</b><span>时</span></div>
-        <div class="cd-item"><b id="cdM">--</b><span>分</span></div>
-        <div class="cd-item"><b id="cdS">--</b><span>秒</span></div>
-      </div>
-      <p class="cd-label">距离婚礼还有</p>
+  <!-- 开场信封 -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="开启婚礼请柬">
+    <div class="intro__bg" aria-hidden="true"></div>
+    <div class="intro__glow" aria-hidden="true"></div>
+    <div class="intro__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="intro__dust" aria-hidden="true">
+      <i style="--x:12%;--y:26%;--d:4.2s;--s:3px"></i>
+      <i style="--x:24%;--y:68%;--d:6.1s;--s:2px;--delay:1.2s"></i>
+      <i style="--x:36%;--y:14%;--d:5.4s;--s:2px;--delay:2s"></i>
+      <i style="--x:77%;--y:18%;--d:5.8s;--s:3px;--delay:.6s"></i>
+      <i style="--x:86%;--y:63%;--d:4.6s;--s:2px;--delay:1.7s"></i>
+      <i style="--x:66%;--y:82%;--d:6.5s;--s:2px;--delay:2.4s"></i>
+      <i style="--x:44%;--y:90%;--d:5.2s;--s:3px;--delay:.9s"></i>
+      <i style="--x:8%;--y:84%;--d:5.9s;--s:2px;--delay:2.2s"></i>
     </div>
-  </section>
+    <p class="intro__side" aria-hidden="true">A CELEBRATION OF LOVE · <span data-text="year">2027</span></p>
 
-  <!-- 时间地点 -->
-  <section>
-    <div class="card reveal">
-      <div class="sec-title"><span>时 间 地 点</span></div>
-      <div class="info-grid">
-        <div class="info-row">
-          <div class="info-ic">📅</div>
-          <div class="info-txt"><b>婚礼时间</b><p id="infoTime">2026年12月20日（星期日）<br>农历十一月初五 · 11:08 吉时</p></div>
+    <div class="intro__inner">
+      <p class="intro__eyebrow">TOGETHER WITH OUR FAMILIES</p>
+      <p class="intro__script">Save the Date</p>
+
+      <div class="envelope" id="envelope">
+        <div class="envelope__shadow" aria-hidden="true"></div>
+        <div class="envelope__back" aria-hidden="true"></div>
+        <div class="envelope__letter" aria-hidden="true">
+          <span class="letter__crest">囍</span>
+          <p>诚邀您<br><span>共赴一场欢喜</span></p>
+          <small>YOU ARE INVITED</small>
         </div>
-        <div class="info-row">
-          <div class="info-ic">📍</div>
-          <div class="info-txt"><b>婚礼地点</b><p id="infoVenue">平湖市南海樽鲜(温州商会大厦店) · 3楼 牡丹厅<br>嘉兴市平湖市胜利路温州商会大厦C幢</p></div>
+        <div class="envelope__front" aria-hidden="true">
+          <div class="envelope__address">
+            <span>TO · 最重要的你</span>
+            <small>WITH LOVE &amp; JOY</small>
+          </div>
+        </div>
+        <div class="envelope__flap" aria-hidden="true"></div>
+        <button class="seal" id="openInvite" type="button" aria-label="打开婚礼请柬">
+          <span class="seal__rim" aria-hidden="true"></span>
+          <span class="seal__glyph" aria-hidden="true">囍</span>
+        </button>
+      </div>
+
+      <div class="intro__cta">
+        <p class="intro__hint"><span aria-hidden="true"></span>轻触火漆印，开启请柬<span aria-hidden="true"></span></p>
+        <p class="intro__note">建议开启声音 · 沉浸式阅读</p>
+      </div>
+    </div>
+
+    <button class="intro__skip" id="skipIntro" type="button">跳过开场 <span aria-hidden="true">→</span></button>
+  </div>
+
+  <!-- 页面主体 -->
+  <div class="site" id="site">
+    <a class="skip-link" href="#invitation">跳到请柬内容</a>
+
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#home" aria-label="回到首页">
+        <span class="brand__seal" aria-hidden="true">囍</span>
+        <span class="brand__text"><b>WEDDING</b><em>INVITATION</em></span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#invitation" data-nav="invitation">序章</a>
+        <a href="#story" data-nav="story">故事</a>
+        <a href="#details" data-nav="details">婚期</a>
+        <a href="#moments" data-nav="moments">光影</a>
+        <a href="#finale" data-nav="finale">赴约</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header__date" data-text="dateShort">2027.02.21</span>
+        <button class="music-btn" id="musicToggle" type="button" aria-label="背景音乐" aria-pressed="false" title="开启背景音乐">
+          <span class="music-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="music-btn__label">MUSIC</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 首屏：2V5A3619 放最前 -->
+      <section class="hero" id="home">
+        <div class="hero__media" id="heroMedia">
+          <img class="hero__img" src="assets/photos/2V5A3619.jpg" width="1672" height="2508"
+               alt="周晨涛与杜镓妍在庄园拱门前相视而笑" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero__veil" aria-hidden="true"></div>
+        <div class="hero__vignette" aria-hidden="true"></div>
+        <span class="hero__frame" aria-hidden="true"></span>
+
+        <div class="hero__content">
+          <p class="hero__eyebrow hero__enter" style="--delay:.15s">TOGETHER WITH OUR FAMILIES</p>
+
+          <div class="hero__center">
+            <p class="hero__script hero__enter" style="--delay:.25s" aria-hidden="true">We're getting married</p>
+            <h1 class="hero__title" aria-label="以爱之名，共赴余生">
+              <span class="hero__line" data-split aria-hidden="true">以爱之名</span>
+              <span class="hero__line hero__line--accent" data-split aria-hidden="true">共赴余生</span>
+            </h1>
+            <div class="hero__divider hero__enter" style="--delay:.95s" aria-hidden="true">
+              <i></i><svg class="icon"><use href="#i-heart"/></svg><i></i>
+            </div>
+            <p class="hero__couple hero__enter" style="--delay:1.05s">
+              <span data-text="groom">周晨涛</span><em>&amp;</em><span data-text="bride">杜镓妍</span>
+            </p>
+          </div>
+
+          <div class="hero__footer">
+            <div class="hero__date hero__enter" style="--delay:1.15s">
+              <small>SAVE THE DATE</small>
+              <strong data-text="dateShort">2027.02.21</strong>
+              <span><span data-text="weekday">星期日</span> · <span data-text="timeShort">17:58</span></span>
+            </div>
+            <a class="scroll-cue hero__enter" href="#invitation" style="--delay:1.25s" aria-label="向下翻阅请柬">
+              <span class="scroll-cue__line" aria-hidden="true"><i></i></span>
+              <span class="scroll-cue__text">向下翻阅</span>
+            </a>
+          </div>
+          <p class="hero__vertical hero__enter" style="--delay:1.2s" aria-hidden="true">愿有岁月可回首 · 且以深情共白头</p>
+        </div>
+      </section>
+
+      <!-- 跑马灯 -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>We're Getting Married</span><i></i><span class="cn">以爱之名 · 共赴余生</span><i></i><span>Save the Date</span><i></i><span class="cn" data-text="dateShort">2027.02.21</span><i></i>
+          </div>
+          <div class="marquee__group">
+            <span>We're Getting Married</span><i></i><span class="cn">以爱之名 · 共赴余生</span><i></i><span>Save the Date</span><i></i><span class="cn" data-text="dateShort">2027.02.21</span><i></i>
+          </div>
         </div>
       </div>
-      <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">一 键 导 航</a>
-    </div>
-  </section>
 
-  <!-- 流程 -->
-  <section>
-    <div class="card reveal">
-      <div class="sec-title"><span>婚 礼 流 程</span></div>
-      <div class="timeline" id="timeline"></div>
-    </div>
-  </section>
+      <!-- 01 序章 · 写给重要的你 -->
+      <section class="invitation section-light" id="invitation">
+        <span class="invitation__ghost" aria-hidden="true">Love</span>
+        <div class="shell invitation__grid">
+          <div class="invitation__intro">
+            <p class="eyebrow eyebrow--dark reveal">01 — A LETTER FOR YOU</p>
+            <h2 class="section-title reveal" style="--delay:.08s">万千人之中，<br><em>刚好是你。</em></h2>
 
-  <!-- 照片墙 -->
-  <section>
-    <div class="card reveal">
-      <div class="sec-title"><span>幸 福 瞬 间</span></div>
-      <div class="gallery" id="gallery"></div>
-    </div>
-  </section>
+            <svg class="rings-art reveal" style="--delay:.2s" viewBox="0 0 260 150" role="img" aria-label="两枚交织的婚戒">
+              <circle class="ring ring--1" cx="108" cy="82" r="46" pathLength="1"/>
+              <circle class="ring ring--2" cx="152" cy="82" r="46" pathLength="1"/>
+              <path class="ring__star" d="M130 16l6 12 12 5-12 5-6 12-6-12-12-5 12-5z"/>
+            </svg>
 
-  <!-- 我们的故事 -->
-  <section>
-    <div class="card reveal">
-      <div class="sec-title"><span>我 们 的 故 事</span></div>
-      <div id="story"></div>
-    </div>
-  </section>
+            <p class="invitation__aside-note reveal" style="--delay:.3s">EST. <span data-text="year">2027</span> · WITH LOVE</p>
+          </div>
 
-  <!-- 回执 -->
-  <section>
-    <div class="card reveal">
-      <div class="sec-title"><span>祝 福 回 执</span></div>
-      <div class="contact" id="contact"></div>
-      <p class="rsvp-note">如能出席，请通过电话或微信告知我们，<br>便于为您预留席位。您的祝福是我们最好的礼物 ❤</p>
-    </div>
-  </section>
+          <div class="invitation__letter">
+            <p class="invitation__salute reveal">致最重要的你：</p>
+            <p class="reveal" style="--delay:.08s"><span class="dropcap">这</span>是一封写给你的喜帖，也是一封写给余生的情书。从相遇到相守，我们把平凡的日子，过成了彼此最想要的模样。</p>
+            <p class="reveal" style="--delay:.16s">如今，我们决定把这份欢喜，郑重地分享给重要的你。愿你拨冗而来，与我们一同，见证这一刻的心动与笃定。</p>
+            <div class="signature reveal" style="--delay:.24s">
+              <span class="signature__names"><span data-text="groom">周晨涛</span> <i>&amp;</i> <span data-text="bride">杜镓妍</span></span>
+              <small>敬邀</small>
+              <span class="seal-mini" aria-hidden="true">囍</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <footer>
-    <b>周晨涛 & 杜镓妍</b><br>
-    恭候您的光临<br><br>
-    <span style="opacity:.6">期待与您相聚，分享这份喜悦</span>
-  </footer>
-</div>
+      <!-- 02 故事 · 2V5A3889 -->
+      <section class="story section-light" id="story">
+        <div class="shell story__grid">
+          <div class="story__copy">
+            <p class="eyebrow eyebrow--dark reveal">02 — OUR STORY</p>
+            <h2 class="section-title reveal" style="--delay:.06s">暮色四合，<br>而你<em>正好在身边。</em></h2>
+            <p class="story__lead reveal" style="--delay:.13s">潮声慢慢，天色刚好。<br>你一回头，便是我的人间。</p>
+            <p class="story__text reveal" style="--delay:.2s">喜欢是乍见之欢，爱是久处不厌。我们看过同一片海，也愿意并肩走过往后的每一个晨昏。从此，故事有了续篇，余生有了名字。</p>
+            <p class="story__meta reveal" style="--delay:.27s"><span>Blue Hour</span><i></i><span>With You</span></p>
+          </div>
 
-<!-- 花瓣 -->
-<div id="petals"></div>
+          <figure class="story__media reveal-img tilt" data-tilt>
+            <div class="story__frame">
+              <img src="assets/photos/2V5A3889.jpg" width="1672" height="2508" loading="lazy" decoding="async"
+                   data-parallax="0.075" alt="暮色中的海边，周晨涛与杜镓妍相依留影">
+            </div>
+            <figcaption class="story__caption"><small>Blue hour, with you.</small><span>蓝调时刻 · 身旁是你</span></figcaption>
+          </figure>
+        </div>
+      </section>
 
-<!-- 音乐 -->
-<audio id="bgm" loop preload="none"></audio>
-<button id="musicBtn" onclick="toggleMusic()" title="背景音乐">🎵</button>
+      <!-- 04 婚期 -->
+      <section class="details" id="details">
+        <div class="details__orb details__orb--a" aria-hidden="true"></div>
+        <div class="details__orb details__orb--b" aria-hidden="true"></div>
+        <div class="shell">
+          <header class="details__head">
+            <p class="eyebrow eyebrow--light reveal">03 — THE WEDDING DAY</p>
+            <h2 class="section-title section-title--light reveal" style="--delay:.08s">良辰已定，<em>静候君来。</em></h2>
+          </header>
 
-<!-- 提示条 -->
-<div id="toast"></div>
+          <div class="details__grid">
+            <div class="when">
+              <p class="when__kicker reveal">THE DAY WE SAY “I DO”</p>
+              <div class="when__date reveal" style="--delay:.08s" aria-label="婚礼日期">
+                <span data-text="month">02</span><span class="when__dot">.</span><span data-text="day">21</span>
+              </div>
+              <p class="when__weekday reveal" style="--delay:.14s">
+                <span data-text="dateCN">二〇二七年二月二十一日</span><span class="when__sep">·</span><span data-text="weekday">星期日</span>
+              </p>
+              <div class="when__rule reveal" style="--delay:.18s" aria-hidden="true"></div>
+              <p class="when__time reveal" style="--delay:.2s"><span data-text="timeCN">下午五时五十八分</span> · 举行结婚典礼</p>
 
-<script>
-/* ============================================================
-   ★★★ 在这里修改请柬信息 ★★★
-   ============================================================ */
-const CONFIG = {
-  groom:  { name: "周晨涛", phone: "13800000000", wechat: "groom_wechat" },
-  bride:  { name: "杜镓妍", phone: "13900000000", wechat: "bride_wechat" },
-  date:   "2026-12-20",          // 公历婚礼日期（年-月-日）
-  time:   "11:08",               // 仪式/开席时间
-  venue:  "平湖市南海樽鲜(温州商会大厦店) · 3楼 牡丹厅",
-  address:"嘉兴市平湖市胜利路温州商会大厦C幢",
-  mapUrl: "https://uri.amap.com/search?keyword=平湖市南海樽鲜(温州商会大厦店)",  // 一键导航链接（高德/百度地图搜索地址均可）
-  music:  "music.mp3",           // 背景音乐文件，与本文件放在同一文件夹
-  photos: ["photos/photo1.jpg","photos/photo2.jpg","photos/photo3.jpg","photos/photo4.jpg","photos/photo5.jpg","photos/photo6.jpg","photos/photo7.jpg","photos/photo8.jpg","photos/photo9.jpg"], // 照片文件名（放在 photos 子文件夹）
-  landscape: [6, 8, 9],              // 横版照片编号（对应 photo 编号，按 3:2 显示）
-  coverPhoto: "photos/photo1.jpg",   // 封面背景照片（自动模糊压暗处理）
-  schedule: [                    // 婚礼流程
-    { time: "10:08", title: "迎宾签到", desc: "宾客入场，签到合影" },
-    { time: "11:08", title: "婚礼仪式", desc: "宣誓 · 交换戒指 · 敬茶" },
-    { time: "12:08", title: "喜宴开始", desc: "举杯同庆，共享佳肴" },
-    { time: "13:30", title: "敬酒合影", desc: "新人敬酒，与亲友合影" }
-  ],
-  story: [                       // 我们的故事
-    { date: "2019.03", label: "相识", text: "初见时的样子，如今依然记得。" },
-    { date: "2020.05", label: "相恋", text: "从这一天起，故事有了彼此的名字。" },
-    { date: "2026.10", label: "求婚", text: "他说：余生请多指教。她说：好。" }
-  ]
-};
-/* ============================================================ */
+              <div class="countdown reveal" style="--delay:.26s">
+                <p class="countdown__label" id="countdownLabel">距离我们相见还有</p>
+                <div class="countdown__grid" aria-live="off">
+                  <div class="countdown__unit"><strong data-count="days">--</strong><small>天</small></div>
+                  <div class="countdown__unit"><strong data-count="hours">--</strong><small>时</small></div>
+                  <div class="countdown__unit"><strong data-count="minutes">--</strong><small>分</small></div>
+                  <div class="countdown__unit"><strong data-count="seconds">--</strong><small>秒</small></div>
+                </div>
+              </div>
 
-const $ = id => document.getElementById(id);
-const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); };
+              <div class="when__actions reveal" style="--delay:.32s">
+                <a class="btn btn--gold" data-map-link
+                   href="https://uri.amap.com/navigation?to=121.028389,30.682851,%E5%B9%B3%E6%B9%96%E5%B8%82%E5%8D%97%E6%B5%B7%E6%A8%BD%E9%B2%9C%28%E6%B8%A9%E5%B7%9E%E5%95%86%E4%BC%9A%E5%A4%A7%E5%8E%A6%E5%BA%97%29&amp;mode=car&amp;policy=1&amp;src=wedding-invitation&amp;coordinate=gaode&amp;callnative=1"
+                   target="_blank" rel="noopener" aria-label="打开高德地图，导航至南海樽鲜温州商会大厦店">
+                  <svg class="icon" aria-hidden="true"><use href="#i-navigation"/></svg>
+                  <span class="btn__label">高德地图导航</span>
+                </a>
+                <button class="btn btn--line" id="addToCalendar" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <span class="btn__label">保存婚期至日历</span>
+                </button>
+              </div>
+            </div>
 
-/* ---- 日期格式化（自动算农历与星期） ---- */
-const d = new Date(CONFIG.date + "T00:00:00");
-const zhDate = d.toLocaleDateString("zh-CN", { year:"numeric", month:"long", day:"numeric" });
-const week  = d.toLocaleDateString("zh-CN", { weekday:"long" });
-let lunar = "（农历请自行核对）";
-try {
-  const f = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { year:"numeric", month:"long", day:"numeric" });
-  const raw = f.format(d);
-  const m = raw.match(/(\d+)$/);
-  lunar = "农历" + raw.replace(/^\d{4}\s*/, "").replace(/\d+$/, m ? lunarDay(+m[1]) : "");
-} catch(e) {}
+            <article class="invite-card tilt" data-tilt aria-label="婚礼邀请函">
+              <span class="invite-card__watermark" aria-hidden="true">囍</span>
+              <div class="invite-card__inner">
+                <p class="invite-card__kicker">谨 定 于</p>
+                <p class="invite-card__date" data-text="dateCN">二〇二七年二月二十一日</p>
+                <p class="invite-card__week"><span data-text="weekday">星期日</span> · <span data-text="timeCN">下午五时五十八分</span></p>
+                <div class="invite-card__ornament" aria-hidden="true"><i></i><svg class="icon"><use href="#i-rings"/></svg><i></i></div>
+                <p class="invite-card__text">为 <strong data-text="groom">周晨涛</strong> 与 <strong data-text="bride">杜镓妍</strong><br>举行结婚典礼</p>
+                <p class="invite-card__small">敬备喜筵 · 恭候光临</p>
+                <span class="invite-card__seal" aria-hidden="true">囍</span>
+              </div>
+            </article>
+          </div>
 
-/* 农历日期数字转中文：12 → 十二 */
-function lunarDay(n) {
-  const one = ["一","二","三","四","五","六","七","八","九"];
-  if (n === 10) return "初十";
-  if (n === 20) return "二十";
-  if (n === 30) return "三十";
-  if (n < 10)  return "初" + one[n - 1];
-  if (n < 20)  return "十" + one[n - 11];
-  if (n < 30)  return "廿" + one[n - 21];
-  return String(n);
-}
+          <div class="details__info">
+            <div class="info-item reveal" style="--delay:.06s">
+              <span class="info-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <div>
+                <small>典礼时间</small>
+                <strong><span data-text="timeShort">17:58</span></strong>
+                <p><span data-text="arrival">16:58</span> 恭候入席 · 仪式准时开始</p>
+              </div>
+            </div>
+            <div class="info-item reveal" style="--delay:.12s">
+              <span class="info-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+              <div>
+                <small>婚礼地点</small>
+                <strong data-text="venue">南海樽鲜（温州商会大厦店）</strong>
+                <p class="info-item__address">
+                  <span data-text="venueNote">平湖市当湖街道胜利路温州商会大厦C幢</span>
+                  <button class="copy-address" type="button" data-copy-address aria-label="复制婚礼地址">
+                    <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>复制地址
+                  </button>
+                </p>
+              </div>
+            </div>
+            <a class="info-item info-item--link reveal" style="--delay:.18s" data-map-link
+               href="https://uri.amap.com/navigation?to=121.028389,30.682851,%E5%B9%B3%E6%B9%96%E5%B8%82%E5%8D%97%E6%B5%B7%E6%A8%BD%E9%B2%9C%28%E6%B8%A9%E5%B7%9E%E5%95%86%E4%BC%9A%E5%A4%A7%E5%8E%A6%E5%BA%97%29&amp;mode=car&amp;policy=1&amp;src=wedding-invitation&amp;coordinate=gaode&amp;callnative=1"
+               target="_blank" rel="noopener" aria-label="打开高德地图，导航至南海樽鲜温州商会大厦店">
+              <span class="info-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-navigation"/></svg></span>
+              <div>
+                <small>高德地图导航</small>
+                <strong class="info-link">一键导航至宴会厅 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></strong>
+                <p>打开高德地图，自动规划路线</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
 
-/* ---- 填充文本 ---- */
-$("coverGroom").textContent = CONFIG.groom.name;
-$("coverBride").textContent = CONFIG.bride.name;
-$("coverDate").textContent  = zhDate;
-$("heroGroom").textContent  = CONFIG.groom.name;
-$("heroBride").textContent  = CONFIG.bride.name;
-$("heroDate").textContent   = zhDate + " · " + week;
-$("heroLunar").textContent  = lunar;
-$("heroTime").textContent   = CONFIG.time;
-$("heroVenue").textContent  = CONFIG.venue;
-$("infoTime").innerHTML     = zhDate + "（" + week + "）<br>" + lunar + " · " + CONFIG.time + " 吉时";
-$("infoVenue").innerHTML    = CONFIG.venue + "<br>" + CONFIG.address;
-$("mapBtn").href            = CONFIG.mapUrl;
-$("inviteText").innerHTML   = "谨定于 <em>" + zhDate + "（" + lunar + "）</em><br>"
-                            + "为 <em>" + CONFIG.groom.name + "</em> 先生 与 <em>" + CONFIG.bride.name + "</em> 女士<br>"
-                            + "举行结婚典礼，敬备喜筵，恭候您与家人的光临。";
+      <!-- 05 光影 · 2V5A3606 + 7.22_0004 -->
+      <section class="moments section-light" id="moments">
+        <div class="shell">
+          <header class="moments__head">
+            <div>
+              <p class="eyebrow eyebrow--dark reveal">04 — MOMENTS</p>
+              <h2 class="section-title reveal" style="--delay:.06s">把喜欢，<br><em>藏进每一帧里。</em></h2>
+            </div>
+            <p class="moments__desc reveal" style="--delay:.14s">快门按下的那一秒，风是甜的，光也温柔。<br>每一张照片，都是我们写给彼此的情书。</p>
+          </header>
 
-/* ---- 流程 ---- */
-$("timeline").innerHTML = CONFIG.schedule.map(s => `
-  <div class="tl-item">
-    <div class="tl-time"><b>${s.time}</b><div class="tl-dot"></div></div>
-    <div class="tl-body"><b>${s.title}</b><p>${s.desc}</p></div>
-  </div>`).join("");
+          <div class="gallery">
+            <a class="gallery__item gallery__item--a reveal-img tilt" href="assets/photos/2V5A3606.jpg"
+               data-lightbox data-caption="誓言很长，余生慢慢讲。" data-alt="古堡前的一对新人，手里展开写满誓言的卷轴"
+               aria-label="查看大图：誓言很长，余生慢慢讲" data-tilt>
+              <span class="gallery__index" aria-hidden="true">FIG. 01</span>
+              <span class="gallery__zoom" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+              <span class="gallery__img"><img src="assets/photos/2V5A3606.jpg" width="1672" height="2508" loading="lazy" decoding="async" alt=""></span>
+              <span class="gallery__caption">
+                <strong>誓言很长，余生慢慢讲。</strong>
+                <small>THE PROMISE · <em>点击查看</em></small>
+              </span>
+            </a>
 
-/* ---- 封面背景照片 ---- */
-if (CONFIG.coverPhoto) $("coverBg").style.backgroundImage = 'url("' + CONFIG.coverPhoto + '")';
+            <div class="gallery__side">
+              <a class="gallery__item gallery__item--b reveal-img tilt" href="assets/photos/7.22_0004.jpg"
+                 data-lightbox data-caption="光影落定，身旁是你。" data-alt="水泥墙前的室内婚纱照，杜镓妍身着层叠白纱，周晨涛站在一旁"
+                 aria-label="查看大图：光影落定，身旁是你" data-tilt style="--delay:.1s">
+                <span class="gallery__index" aria-hidden="true">FIG. 02</span>
+                <span class="gallery__zoom" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
+                <span class="gallery__img"><img src="assets/photos/7.22_0004.jpg" width="1672" height="2508" loading="lazy" decoding="async" alt=""></span>
+                <span class="gallery__caption">
+                  <strong>光影落定，身旁是你。</strong>
+                  <small>THE MOMENT · <em>点击查看</em></small>
+                </span>
+              </a>
 
-/* ---- 照片墙 ---- */
-$("gallery").innerHTML = CONFIG.photos.map((p, i) => {
-  let cls = (CONFIG.landscape || []).includes(i + 1) ? " landscape" : "";
-  if (i === CONFIG.photos.length - 1 && CONFIG.photos.length % 2 === 1) cls += " wide";  // 奇数张时最后一张通栏
-  return `<div class="photo${cls}"><img src="${p}" loading="lazy"
-    onerror="this.parentNode.classList.add('empty')"><span class="tip">婚纱照 ${i + 1}</span></div>`;
-}).join("");
+              <div class="gallery__stamp reveal" aria-hidden="true">
+                <svg class="gallery__stamp__text" viewBox="0 0 200 200">
+                  <defs>
+                    <path id="stampPath" d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"></path>
+                  </defs>
+                  <text><textPath href="#stampPath" startOffset="0">LOVE · LAUGHTER · ALWAYS · LOVE · LAUGHTER · ALWAYS ·</textPath></text>
+                </svg>
+                <svg class="gallery__stamp__center" viewBox="0 0 100 100">
+                  <circle cx="43" cy="50" r="23"/><circle cx="57" cy="50" r="23"/>
+                  <path d="M50 30l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+                </svg>
+              </div>
+            </div>
 
-/* ---- 故事 ---- */
-$("story").innerHTML = CONFIG.story.map(s => `
-  <div class="story-item">
-    <div class="story-date"><b>${s.label}</b><span>${s.date}</span></div>
-    <div class="story-txt"><b>${s.label}</b><p>${s.text}</p></div>
-  </div>`).join("");
+            <blockquote class="gallery__quote reveal">
+              <p>爱不是彼此凝视，<br>而是一起朝同一个方向望去。</p>
+              <cite>—— 安托万·德·圣埃克苏佩里</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
 
-/* ---- 回执按钮 ---- */
-$("contact").innerHTML = `
-  <a class="c-btn" href="tel:${CONFIG.groom.phone}"><b>致电新郎</b><span>${CONFIG.groom.name}</span></a>
-  <a class="c-btn" href="tel:${CONFIG.bride.phone}"><b>致电新娘</b><span>${CONFIG.bride.name}</span></a>
-  <button class="c-btn" onclick="copyWechat('${CONFIG.groom.wechat}')"><b>新郎微信</b><span>点击复制微信号</span></button>
-  <button class="c-btn" onclick="copyWechat('${CONFIG.bride.wechat}')"><b>新娘微信</b><span>点击复制微信号</span></button>`;
+      <!-- 06 尾声 · 2V5A3761 精修 放最后 -->
+      <section class="finale" id="finale">
+        <div class="finale__copy">
+          <p class="eyebrow eyebrow--light reveal">05 — SEE YOU THERE</p>
+          <p class="finale__script reveal" style="--delay:.06s" aria-hidden="true">Forever begins today</p>
+          <h2 class="finale__title split-heading" aria-label="余生很长，请多指教">
+            <span class="split-line" data-split aria-hidden="true">余生很长，</span>
+            <span class="split-line" data-split aria-hidden="true">请多指教。</span>
+          </h2>
+          <p class="finale__text reveal" style="--delay:.16s">感谢你，成为我们故事里重要的一页。<br>期待与你，共享这一刻的圆满。</p>
+          <p class="finale__date reveal" style="--delay:.22s"><span data-text="dateShort">2027.02.21</span><i></i><span data-text="weekday">星期日</span><i></i><span data-text="venueShort">平湖 · 南海樽鲜</span></p>
+          <div class="finale__actions reveal" style="--delay:.28s">
+            <button class="btn btn--gold" id="celebrateBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+              <span class="btn__label">收下这份喜悦</span>
+            </button>
+            <button class="btn btn--line" id="shareBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>
+              <span class="btn__label">分享请柬</span>
+            </button>
+          </div>
+          <span class="finale__ghost" aria-hidden="true">02.21</span>
+        </div>
 
-function copyWechat(id) {
-  const done = () => toast("微信号 " + id + " 已复制，请到微信粘贴添加");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(id).then(done).catch(() => fallbackCopy(id, done));
-  } else fallbackCopy(id, done);
-}
-function fallbackCopy(text, done) {
-  const ta = document.createElement("textarea");
-  ta.value = text; document.body.appendChild(ta); ta.select();
-  try { document.execCommand("copy"); done(); } catch(e) { toast("复制失败，微信号：" + text); }
-  ta.remove();
-}
+        <figure class="finale__media">
+          <img src="assets/photos/2V5A3761 精修.jpg" width="1672" height="2508" loading="lazy" decoding="async"
+               data-parallax="0.055" alt="青翠草坪上，周晨涛高举花束、杜镓妍挥手微笑">
+          <span class="finale__frame" aria-hidden="true"></span>
+          <figcaption class="finale__caption">
+            <strong>所有的明天，都想和你一起。</strong>
+            <small>THE BEGINNING OF FOREVER</small>
+          </figcaption>
+        </figure>
+      </section>
+    </main>
 
-/* ---- 倒计时 ---- */
-const target = new Date(CONFIG.date + "T" + (CONFIG.time || "00:00") + ":00");
-function tick() {
-  let diff = target - Date.now();
-  const el = ["cdD","cdH","cdM","cdS"];
-  if (diff <= 0) {
-    $("countdown").innerHTML = '<div class="cd-item" style="min-width:180px"><b style="font-size:20px;padding:6px 0">💐 婚礼进行时 💐</b></div>';
-    return;
-  }
-  const day = Math.floor(diff / 864e5);  diff -= day * 864e5;
-  const hr  = Math.floor(diff / 36e5);   diff -= hr * 36e5;
-  const min = Math.floor(diff / 6e4);    diff -= min * 6e4;
-  const sec = Math.floor(diff / 1e3);
-  [day, hr, min, sec].forEach((v, i) => $(el[i]).textContent = String(v).padStart(2, "0"));
-}
-tick(); setInterval(tick, 1000);
+    <footer class="footer">
+      <div class="shell">
+        <span class="footer__monogram" aria-hidden="true">囍</span>
+        <p class="footer__script" aria-hidden="true">See you there</p>
+        <p class="footer__names"><span data-text="groom">周晨涛</span> &amp; <span data-text="bride">杜镓妍</span></p>
+        <p class="footer__date"><span data-text="dateShort">2027.02.21</span> · <span data-text="weekday">星期日</span></p>
+        <div class="footer__line" aria-hidden="true"></div>
+        <p class="footer__small">WITH ALL OUR LOVE · MADE FOR YOU</p>
+        <p class="footer__music">
+          Music · <a href="https://incompetech.com/" target="_blank" rel="noopener">“Heartwarming” by Kevin MacLeod</a>
+          · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+        </p>
+        <button class="to-top" id="toTop" type="button">回到顶部 <span aria-hidden="true">↑</span></button>
+      </div>
+    </footer>
+  </div>
 
-/* ---- 花瓣 ---- */
-(function petals() {
-  const box = $("petals");
-  const shapes = ["🌸", "🌺", "❀", "✿"];
-  for (let i = 0; i < 14; i++) {
-    const p = document.createElement("span");
-    p.className = "petal";
-    p.textContent = shapes[i % shapes.length];
-    p.style.left = Math.random() * 100 + "vw";
-    p.style.fontSize = (11 + Math.random() * 14) + "px";
-    p.style.animationDuration = (8 + Math.random() * 9) + "s";
-    p.style.animationDelay = (-Math.random() * 16) + "s";
-    box.appendChild(p);
-  }
-})();
+  <!-- 照片灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览" aria-hidden="true" inert>
+    <span class="lightbox__count" id="lightboxCount">01 / 02</span>
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="关闭预览">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="上一张">
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lightboxImg" alt="">
+      <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="下一张">
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+    </button>
+  </div>
 
-/* ---- 进场动效 ---- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-/* ---- 音乐 ---- */
-const bgm = $("bgm");
-let musicHinted = false;
-function playMusic() {
-  bgm.src = CONFIG.music;
-  bgm.play().then(() => $("musicBtn").classList.add("playing")).catch(() => {
-    $("musicBtn").classList.remove("playing");
-    if (!musicHinted) { musicHinted = true; toast("未找到 " + CONFIG.music + "，请将音乐文件与本文件放在同一文件夹"); }
-  });
-}
-function toggleMusic() {
-  if (bgm.paused) playMusic();
-  else { bgm.pause(); $("musicBtn").classList.remove("playing"); }
-}
-
-/* ---- 开启封面 ---- */
-function openInvite() {
-  document.body.classList.add("opened");
-  playMusic();
-  setTimeout(() => document.querySelector(".hero").scrollIntoView({ behavior: "smooth" }), 350);
-}
-</script>
+  <audio id="bgMusic" src="assets/audio/heartwarming.mp3" loop preload="auto" aria-hidden="true"></audio>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
