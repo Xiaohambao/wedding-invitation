@@ -6,7 +6,7 @@
 - **新郎**：周晨涛　**新娘**：杜镓妍
 - **婚期**：2027 年 2 月 21 日（星期日）
 - **时间**：17:58（下午 5 点 58 分）；16:58 恭候入席
-- **地点**：南海樽鲜（温州商会大厦店）· 平湖市当湖街道胜利路温州商会大厦 C 幢
+- **地点**：南海樽鲜（温州商会大厦店）· 平湖市当湖街道胜利路温州商会大厦 C 幢 4 楼铂金厅
 - **导航**：页面内「高德地图导航」按钮直接打开高德地图路线规划（当前定位 → 宴会地点）
 - **背景音乐**：*Golden Light* — FreeVibeVault（CC BY 4.0；60.6 秒 AAC/M4A 无缝循环，线上优先走 CDN，另有 MP3 兼容回退）
 - **宾客回执**：填写宾客姓名与出席人数后，通过 sendm8 邮件通知发送到新人邮箱；宾客无需注册或登录
@@ -47,8 +47,9 @@ const CONFIG = {
   timeZone: 'Asia/Shanghai',
   venue: '南海樽鲜（温州商会大厦店）',
   venueShort: '平湖 · 南海樽鲜',
-  venueNote: '平湖市当湖街道胜利路温州商会大厦C幢',
-  addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢',
+  venueAddress: '平湖市当湖街道胜利路温州商会大厦C幢',
+  venueHall: '4楼铂金厅',
+  addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢4楼铂金厅',
   amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,...',
   rsvpEndpoint: 'https://sendm8.com/f/你的回执邮箱',   // 宾客回执发送到 sendm8，再邮件通知
   cdnAudioBase: 'https://gcore.jsdelivr.net/gh/Xiaohambao/wedding-invitation@<提交SHA>/assets/audio/'
@@ -61,6 +62,7 @@ const CONFIG = {
 - 倒计时结束后会显示「良辰已至 · 期待与你相见」；
 - 「恭候入席」时间自动设为典礼前 1 小时（当前 16:58）；
 - 所有姓名、地点、落款、页脚会自动更新；
+- 页面地址由 `venueAddress` 与 `venueHall` 拼接显示，`addressCopy` 是「复制地址」写入的内容，修改地址时请同步这三项；保存到日历的地点会自动包含完整地址。
 - 高德地图链接集中在 `CONFIG.amapUrl`，页面上的两个导航入口会自动同步；
 - 回执通知邮箱同时写在 `CONFIG.rsvpEndpoint` 与 `index.html` 中 `#rsvpForm` 的 `action` 属性里；更换邮箱或表单端点时请同步修改两处；
 - 线上背景音乐地址在 `CONFIG.cdnAudioBase` 中，使用固定到某次提交的 jsDelivr Gcore 地址（当前为 `a1b6dc41267ddf53b2f20babf620a071395247ee`）。替换音频后要提交并更新该提交号；如果 CDN 不可用，会按 M4A → MP3 自动回退到仓库内文件。`localhost`、`127.0.0.1` 和直接双击 `index.html` 预览时不请求 CDN，只使用本地音频；

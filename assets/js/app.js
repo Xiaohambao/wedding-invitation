@@ -16,8 +16,9 @@
     timeZone: 'Asia/Shanghai',
     venue: '南海樽鲜（温州商会大厦店）',
     venueShort: '平湖 · 南海樽鲜',
-    venueNote: '平湖市当湖街道胜利路温州商会大厦C幢',
-    addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢',
+    venueAddress: '平湖市当湖街道胜利路温州商会大厦C幢',
+    venueHall: '4楼铂金厅',
+    addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢4楼铂金厅',
     amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,%E5%B9%B3%E6%B9%96%E5%B8%82%E5%8D%97%E6%B5%B7%E6%A8%BD%E9%B2%9C%28%E6%B8%A9%E5%B7%9E%E5%95%86%E4%BC%9A%E5%A4%A7%E5%8E%A6%E5%BA%97%29&mode=car&policy=1&src=wedding-invitation&coordinate=gaode&callnative=1',
     rsvpEndpoint: 'https://sendm8.com/f/13758082171@163.com',   // sendm8 表单端点：回执会发送到该邮箱
     // 线上优先使用国内可达的 jsDelivr Gcore 节点；固定到包含两套循环音频的提交，本地文件作兜底
@@ -148,8 +149,9 @@
     groom: CONFIG.groom,
     bride: CONFIG.bride,
     venue: CONFIG.venue,
-    venueNote: CONFIG.venueNote,
     venueShort: CONFIG.venueShort,
+    venueAddress: CONFIG.venueAddress,
+    venueHall: CONFIG.venueHall,
     addressCopy: CONFIG.addressCopy,
     ...dateInfo
   }).forEach(([key, value]) => setText(key, value));
@@ -1049,7 +1051,7 @@
     const start = weddingDate;
     const end = new Date(start.getTime() + 2.5 * 60 * 60 * 1000);
     const now = new Date();
-    const location = [CONFIG.venue, CONFIG.venueNote].filter(Boolean).join('，');
+    const location = [CONFIG.venue, `${CONFIG.venueAddress}${CONFIG.venueHall}`].filter(Boolean).join('，');
     const description = [
       '诚邀您共赴我们的婚礼，见证这一刻的欢喜。',
       `婚期：${dateInfo.dateCN}（${dateInfo.weekday}）${dateInfo.timeCN}`,
