@@ -8,7 +8,7 @@
 - **时间**：17:58（下午 5 点 58 分）；16:58 恭候入席
 - **地点**：南海樽鲜（温州商会大厦店）· 平湖市当湖街道胜利路温州商会大厦 C 幢
 - **导航**：页面内「高德地图导航」按钮直接打开高德地图路线规划（当前定位 → 宴会地点）
-- **背景音乐**：*Golden Light* — FreeVibeVault（CC BY 4.0 许可，已在页脚署名）
+- **背景音乐**：*Golden Light* — FreeVibeVault（CC BY 4.0；使用 60.6 秒 AAC/M4A 无缝循环版，约 0.94 MiB）
 - **宾客回执**：填写宾客姓名与出席人数后，通过 sendm8 邮件通知发送到新人邮箱；宾客无需注册或登录
 
 ![手机版首屏预览](preview.jpg)
@@ -90,7 +90,7 @@ const CONFIG = {
 ## 动效与音乐
 
 - 已移除开头的火漆信封与打开动画：页面加载后直接显示首屏，原有首屏入场动效照常播放。
-- 背景音乐 *Golden Light*（钢琴与管弦乐）循环播放，淡入淡出：浏览器允许时打开页面即自动淡入；若被浏览器自动播放策略拦截，则在访客第一次点击、触摸或按键时开启。右上角 `MUSIC`/音符按钮可随时开关。
+- 背景音乐 *Golden Light* 使用 60.6 秒无缝循环剪辑版（AAC-LC 128 kbps M4A）：从原曲 0:51.618–1:52.222 截取，末尾 3.7 秒与原曲循环起点前的预卷做等功率交叉淡化，避免截断和循环接缝。浏览器允许时打开页面即自动淡入；若被浏览器自动播放策略拦截，则在访客第一次点击、触摸或按键时开启。右上角 `MUSIC`/音符按钮可随时开关。
 - Canvas 实时花瓣与金粉、首屏慢推镜、文字逐字出现、滚动渐显、图片裁切揭示、照片内部视差、3D 倾斜、金色跑马灯。
 - 照片灯箱（左右方向键、`Esc`）、旋转徽章、按钮流光、收下喜悦的花瓣爆发。
 - 支持 `prefers-reduced-motion`（关闭动效但保留内容）以及无 JavaScript 的静态请柬回退。
@@ -105,7 +105,7 @@ Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 - 曲目页：<https://freevibevault.com/track/ko9k6vvfizz87x60fzef3vcf>
 - 许可说明：<https://freevibevault.com/license>
-- 本项目使用下载的原始音频文件 `assets/audio/golden-light.mp3`（3:49，未做裁剪或转码），详见 `assets/audio/CREDITS.txt`
+- 本项目使用从原曲截取并转码的 60.604 秒循环版 `assets/audio/golden-light-loop.m4a`（AAC-LC 128 kbps，44.1 kHz 立体声 M4A，约 0.94 MiB）；剪辑方法、源文件校验值与编码参数详见 `assets/audio/CREDITS.txt`
 - 曲目页指定署名为“Music by FreeVibeVault via FreeVibeVault”；MP3 内嵌的 contributing artist 标签为 `karma_mobi`，页脚按曲目页的官方署名展示
 - 许可要求署名，页脚已保留音乐署名与许可链接；如果不想展示署名，请更换为无需署名的音乐并删除页脚署名。
 
@@ -136,7 +136,7 @@ wedding-invitation/
     ├── js/
     │   └── app.js                  配置 + 全部交互与动效
     ├── audio/
-    │   ├── golden-light.mp3        背景音乐（3:49 原始下载文件）
+    │   ├── golden-light-loop.m4a   背景音乐（60.6 秒无缝循环，AAC/M4A）
     │   └── CREDITS.txt             音乐来源与编辑说明
     ├── photos/                     5 张照片
     └── fonts/

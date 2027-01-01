@@ -7,9 +7,33 @@ Track page: https://freevibevault.com/track/ko9k6vvfizz87x60fzef3vcf
 License: https://freevibevault.com/license
 Original download: https://cdn.freevibevault.com/2025/08/8e7f225a-d15a-49c2-866e-c367204ea17a.mp3
 
-File used in this project: golden-light.mp3 — the original download, unmodified
-(3:49, 170 kbps MP3). SHA-256: 70d9d212ecc863852ede9b145eee48452fef36b026653574cc3c7726ded1ca8b
+Original file used for editing
+------------------------------
+Format: MP3, 48 kHz stereo, 170 kb/s (source metadata), length 3:49.24
+SHA-256: 70d9d212ecc863852ede9b145eee48452fef36b026653574cc3c7726ded1ca8b
+The untouched original is kept separately from this published project.
 
-Note: the MP3's embedded ID3 “contributing artist” field reads “karma_mobi”.
-The official attribution on the FreeVibeVault track page is
+Project audio: golden-light-loop.m4a
+------------------------------------
+Loop length: 60.604 seconds (2,672,636 samples at 44.1 kHz)
+Excerpt: 00:51.618–01:52.222 of the original
+Loop edit: the last 3.70 seconds (01:48.522–01:52.222) are blended with
+the pre-roll immediately before the loop start (00:47.918–00:51.618)
+using an equal-power (sin/cos) crossfade. At the loop end the pre-roll has
+fully faded in, so it leads sample-continuously back into 00:51.618.
+The excerpt boundaries and crossfade length are on the track's beat grid.
+Encoding: AAC-LC, 44.1 kHz, stereo, 128 kb/s target, M4A (MP4) container
+File size: 983,487 bytes; container bitrate: 129 kb/s
+Headroom: overall attenuation 0.086 dB to prevent crossfade peaks from
+clipping; decoded true peak -0.4 dBFS
+SHA-256: d0bc46c5e0414a4797005964ae2e3e7f41117ff84905c492c39b683451a058af
+Embedded metadata: title “Golden Light (Loop Edit)”, artist “FreeVibeVault”
+
+Changes made for this project: excerpted, looped with a crossfade, overall
+gain lowered by 0.086 dB, transcoded from the original MP3 to AAC/M4A, cover
+art removed, and metadata updated. Attribution and indication of changes are
+provided here and in the invitation footer, as required by CC BY 4.0.
+
+Note: the original MP3's embedded ID3 “contributing artist” field reads
+“karma_mobi”. The official attribution on the FreeVibeVault track page is
 “Music by FreeVibeVault via FreeVibeVault”.

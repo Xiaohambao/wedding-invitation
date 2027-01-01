@@ -450,7 +450,7 @@
   if (!reduceMotion) ensurePetals();
 
   /* -------------------------------------------------------
-     9. 背景音乐 · “Golden Light” by FreeVibeVault (CC BY 4.0)
+     9. 背景音乐 · “Golden Light” 60.6 秒无缝循环剪辑 by FreeVibeVault (CC BY 4.0)
      ------------------------------------------------------- */
   class BackgroundMusic {
     constructor(button, audio) {
