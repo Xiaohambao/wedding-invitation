@@ -29,10 +29,19 @@ clipping; decoded true peak -0.4 dBFS
 SHA-256: d0bc46c5e0414a4797005964ae2e3e7f41117ff84905c492c39b683451a058af
 Embedded metadata: title “Golden Light (Loop Edit)”, artist “FreeVibeVault”
 
+Fallback audio: golden-light-loop.mp3
+------------------------------------
+Generated from the same 60.604-second loop master after the crossfade, so its
+content matches the M4A version. Used only if AAC/M4A cannot be played.
+Encoding: MPEG-1 Layer III, 44.1 kHz stereo, 128 kb/s CBR (LAME), with the
+same title/artist metadata. File size: 970,703 bytes.
+SHA-256: 22f7df730b4c3a5939ed2b3823adeb6296ede0c7f531bfc094f6f8eb020fea5e
+
 Changes made for this project: excerpted, looped with a crossfade, overall
-gain lowered by 0.086 dB, transcoded from the original MP3 to AAC/M4A, cover
-art removed, and metadata updated. Attribution and indication of changes are
-provided here and in the invitation footer, as required by CC BY 4.0.
+gain lowered by 0.086 dB, transcoded from the original MP3 to AAC/M4A and a
+separate MP3 fallback, cover art removed, and metadata updated. Attribution
+and indication of changes are provided here and in the invitation footer, as
+required by CC BY 4.0.
 
 Note: the original MP3's embedded ID3 “contributing artist” field reads
 “karma_mobi”. The official attribution on the FreeVibeVault track page is

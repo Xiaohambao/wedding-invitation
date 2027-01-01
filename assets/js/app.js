@@ -19,7 +19,9 @@
     venueNote: '平湖市当湖街道胜利路温州商会大厦C幢',
     addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢',
     amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,%E5%B9%B3%E6%B9%96%E5%B8%82%E5%8D%97%E6%B5%B7%E6%A8%BD%E9%B2%9C%28%E6%B8%A9%E5%B7%9E%E5%95%86%E4%BC%9A%E5%A4%A7%E5%8E%A6%E5%BA%97%29&mode=car&policy=1&src=wedding-invitation&coordinate=gaode&callnative=1',
-    rsvpEndpoint: 'https://sendm8.com/f/13758082171@163.com'   // sendm8 表单端点：回执会发送到该邮箱
+    rsvpEndpoint: 'https://sendm8.com/f/13758082171@163.com',   // sendm8 表单端点：回执会发送到该邮箱
+    // 线上优先使用国内可达的 jsDelivr Gcore 节点；固定到包含两套循环音频的提交，本地文件作兜底
+    cdnAudioBase: 'https://gcore.jsdelivr.net/gh/Xiaohambao/wedding-invitation@a1b6dc41267ddf53b2f20babf620a071395247ee/assets/audio/'
   };
 
   /* -------------------------------------------------------
@@ -452,27 +454,87 @@
   /* -------------------------------------------------------
      9. 背景音乐 · “Golden Light” 60.6 秒无缝循环剪辑 by FreeVibeVault (CC BY 4.0)
      ------------------------------------------------------- */
+  const MUSIC_SOURCE_TIMEOUT = 9000;
+  const MUSIC_GESTURE_EVENTS = ['pointerdown', 'touchstart', 'touchend', 'click', 'wheel', 'keydown'];
+
   class BackgroundMusic {
-    constructor(button, audio) {
+    constructor(button, audio, sources, options = {}) {
       this.button = button;
       this.audio = audio;
+      this.sources = Array.isArray(sources) ? sources.filter((source) => source && source.url) : [];
+      this.sourceIndex = 0;
       this.on = false;
+      this.loading = false;
+      this.blocked = false;
+      this.failed = false;
       this.targetVolume = 0.70;
       this.fadeRaf = 0;
+      this.startPromise = null;
+      this.onFailure = typeof options.onFailure === 'function' ? options.onFailure : null;
+      this.cue = button.querySelector('.music-btn__cue');
       if (this.audio) {
         try { this.audio.volume = 0; } catch (error) { /* iOS ignores volume writes */ }
-        this.audio.addEventListener('error', () => {
-          this.on = false;
-          this.updateUI();
-        });
+        this.audio.addEventListener('error', () => this.handleAudioError());
+        if (this.sources.length) this.loadSource(0);
       }
       button.addEventListener('click', () => this.toggle());
+      this.updateUI();
     }
 
     updateUI() {
-      this.button.classList.toggle('is-on', this.on);
-      this.button.setAttribute('aria-pressed', String(this.on));
-      this.button.title = this.on ? '关闭背景音乐' : '开启背景音乐';
+      const state = this.on ? 'playing' : this.loading ? 'loading' : this.failed ? 'failed' : this.blocked ? 'blocked' : 'idle';
+      this.button.classList.toggle('is-on', state === 'playing');
+      this.button.classList.toggle('is-loading', state === 'loading');
+      this.button.classList.toggle('is-blocked', state === 'blocked');
+      this.button.classList.toggle('is-error', state === 'failed');
+      this.button.setAttribute('aria-pressed', String(state === 'playing'));
+      this.button.setAttribute('aria-busy', String(state === 'loading'));
+      this.button.dataset.musicState = state;
+      if (this.cue) {
+        this.cue.textContent = state === 'loading' ? '加载中…' : state === 'failed' ? '重试音乐' : state === 'blocked' ? '点我播放' : '';
+      }
+      const labels = {
+        idle: '开启背景音乐',
+        loading: '背景音乐加载中',
+        blocked: '背景音乐已暂停，点按播放',
+        failed: '背景音乐加载失败，点按重试',
+        playing: '背景音乐播放中，点按关闭'
+      };
+      const titles = {
+        idle: '开启背景音乐',
+        loading: '背景音乐正在加载…',
+        blocked: '点我播放背景音乐',
+        failed: '背景音乐加载失败，点按重试',
+        playing: '关闭背景音乐'
+      };
+      this.button.setAttribute('aria-label', labels[state]);
+      this.button.title = titles[state];
+    }
+
+    loadSource(index) {
+      if (!this.audio || !this.sources.length) return;
+      this.sourceIndex = clamp(index, 0, this.sources.length - 1);
+      try { this.audio.pause(); } catch (error) { /* ignore */ }
+      this.audio.setAttribute('src', this.sources[this.sourceIndex].url);
+      this.audio.load();
+    }
+
+    handleAudioError() {
+      if (this.startPromise) return;
+      const wasFailed = this.failed;
+      this.on = false;
+      this.loading = false;
+      if (this.sourceIndex < this.sources.length - 1) {
+        this.loadSource(this.sourceIndex + 1);
+        this.blocked = true;
+        this.failed = false;
+        this.updateUI();
+        return;
+      }
+      this.blocked = false;
+      this.failed = true;
+      this.updateUI();
+      if (!wasFailed && this.onFailure) this.onFailure();
     }
 
     fadeTo(value, duration = 800, done) {
@@ -499,36 +561,123 @@
       this.fadeRaf = requestAnimationFrame(step);
     }
 
-    async enable() {
-      if (!this.audio) return false;
-      if (this.on && !this.audio.paused) return true;
-      try {
-        if (!this.on) {
-          try { this.audio.volume = 0; } catch (error) { /* ignore */ }
+    playCurrentSource() {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        let timer = 0;
+        const finish = (error) => {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          this.audio.removeEventListener('error', onError);
+          if (error) reject(error);
+          else resolve(true);
+        };
+        const onError = () => {
+          finish(this.audio.error || Object.assign(new Error('音频源加载失败'), { name: 'AudioSourceError' }));
+        };
+        timer = window.setTimeout(() => {
+          if (settled) return;
+          try { this.audio.pause(); } catch (error) { /* ignore */ }
+          finish(Object.assign(new Error('音频源加载超时'), { name: 'AudioSourceTimeout' }));
+        }, MUSIC_SOURCE_TIMEOUT);
+        this.audio.addEventListener('error', onError);
+        if (this.audio.error) {
+          onError();
+          return;
         }
-        await this.audio.play();
-        if (this.audio.paused) return false;
-        this.on = true;
-        this.fadeTo(this.targetVolume, 1300);
+        let playPromise;
+        try {
+          playPromise = this.audio.play();
+        } catch (error) {
+          finish(error);
+          return;
+        }
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            if (this.audio.paused) {
+              finish(Object.assign(new Error('音频源未能开始播放'), { name: 'AudioSourceError' }));
+            } else {
+              finish(null);
+            }
+          }, (error) => finish(error));
+        } else if (!this.audio.paused) {
+          finish(null);
+        }
+      });
+    }
+
+    async startPlayback() {
+      if (!this.audio || !this.sources.length) {
+        this.loading = false;
+        this.blocked = false;
+        this.failed = true;
         this.updateUI();
-        return true;
-      } catch (error) {
-        if (!this.audio.paused) {
+        if (this.onFailure) this.onFailure();
+        return false;
+      }
+      if (this.failed) {
+        this.failed = false;
+        this.loadSource(0);
+      }
+      this.blocked = false;
+      this.loading = true;
+      if (!this.on) {
+        try { this.audio.volume = 0; } catch (error) { /* ignore */ }
+      }
+      this.updateUI();
+
+      while (true) {
+        try {
+          await this.playCurrentSource();
           this.on = true;
+          this.loading = false;
+          this.blocked = false;
+          this.failed = false;
           this.fadeTo(this.targetVolume, 1300);
           this.updateUI();
           return true;
+        } catch (error) {
+          if (error && error.name === 'NotAllowedError') {
+            this.on = false;
+            this.loading = false;
+            this.blocked = true;
+            this.failed = false;
+            this.updateUI();
+            return false;
+          }
+          if (this.sourceIndex < this.sources.length - 1) {
+            this.loadSource(this.sourceIndex + 1);
+            continue;
+          }
+          this.on = false;
+          this.loading = false;
+          this.blocked = false;
+          this.failed = true;
+          this.updateUI();
+          if (this.onFailure) this.onFailure();
+          return false;
         }
-        this.on = false;
-        this.updateUI();
-        return false;
       }
+    }
+
+    enable() {
+      if (!this.audio) return Promise.resolve(false);
+      if (this.on && !this.audio.paused) return Promise.resolve(true);
+      if (this.startPromise) return this.startPromise;
+      this.startPromise = this.startPlayback().finally(() => {
+        this.startPromise = null;
+      });
+      return this.startPromise;
     }
 
     toggle() {
       if (!this.audio) return;
       if (this.on) {
         this.on = false;
+        this.loading = false;
+        this.blocked = false;
+        this.failed = false;
         this.updateUI();
         this.fadeTo(0, 450, () => {
           if (!this.on) this.audio.pause();
@@ -539,34 +688,88 @@
     }
   }
 
-  const music = new BackgroundMusic(musicBtn, document.getElementById('bgMusic'));
+  const audioEl = document.getElementById('bgMusic');
+  let musicSources = [];
+  if (audioEl) {
+    const host = location.hostname;
+    const isLocalPreview = location.protocol === 'file:'
+      || host === 'localhost'
+      || host === '127.0.0.1'
+      || host === '::1'
+      || host.endsWith('.local');
+    const cdnBase = (CONFIG.cdnAudioBase || '').replace(/\/?$/, '/');
+    const m4aType = 'audio/mp4; codecs="mp4a.40.2"';
+    const mp3Type = 'audio/mpeg';
+    const candidates = isLocalPreview || !cdnBase
+      ? [
+          { url: 'assets/audio/golden-light-loop.m4a', type: m4aType },
+          { url: 'assets/audio/golden-light-loop.mp3', type: mp3Type }
+        ]
+      : [
+          { url: `${cdnBase}golden-light-loop.m4a`, type: m4aType },
+          { url: 'assets/audio/golden-light-loop.m4a', type: m4aType },
+          { url: `${cdnBase}golden-light-loop.mp3`, type: mp3Type },
+          { url: 'assets/audio/golden-light-loop.mp3', type: mp3Type }
+        ];
+    musicSources = candidates.filter((source) => !audioEl.canPlayType || audioEl.canPlayType(source.type) !== '');
+    if (!musicSources.length) musicSources = [{ url: 'assets/audio/golden-light-loop.mp3', type: mp3Type }];
+  }
+  const music = new BackgroundMusic(musicBtn, audioEl, musicSources, {
+    onFailure: () => showToast('背景音乐加载失败，请检查网络后再点一次。', 4200)
+  });
 
-  // 已无开场点击：浏览器允许时自动淡入背景音乐；若自动播放被拦截，
-  // 则在访客第一次点击、触摸或按键时开启（音乐按钮本身的点击除外）。
+  // 浏览器允许时自动淡入；被拦截时继续监听后续点击/触摸/滚轮/按键，并在微信
+  // 内置浏览器中通过 WeixinJSBridge 再尝试一次。音乐按钮上的提示会随状态变化。
   let musicGestureBound = false;
   function removeMusicGesture() {
     if (!musicGestureBound) return;
     musicGestureBound = false;
-    window.removeEventListener('pointerdown', onMusicGesture, true);
-    window.removeEventListener('touchstart', onMusicGesture, true);
-    window.removeEventListener('keydown', onMusicGesture, true);
+    MUSIC_GESTURE_EVENTS.forEach((eventName) => {
+      window.removeEventListener(eventName, onMusicGesture, true);
+    });
   }
   function onMusicGesture(event) {
     const target = event.target;
     if (target instanceof Element && target.closest('#musicToggle')) {
+      return;
+    }
+    if (music.on) {
       removeMusicGesture();
       return;
     }
-    removeMusicGesture();
-    if (!music.on) music.enable();
+    music.enable().then((started) => {
+      if (started) removeMusicGesture();
+    });
   }
   function armMusicGesture() {
     if (musicGestureBound || music.on) return;
     musicGestureBound = true;
-    window.addEventListener('pointerdown', onMusicGesture, { capture: true, passive: true });
-    window.addEventListener('touchstart', onMusicGesture, { capture: true, passive: true });
-    window.addEventListener('keydown', onMusicGesture, { capture: true });
+    MUSIC_GESTURE_EVENTS.forEach((eventName) => {
+      window.addEventListener(eventName, onMusicGesture, {
+        capture: true,
+        passive: eventName !== 'keydown'
+      });
+    });
   }
+  function tryWechatAutoplay() {
+    const bridge = window.WeixinJSBridge;
+    if (!bridge || typeof bridge.invoke !== 'function') return;
+    try {
+      bridge.invoke('getNetworkType', {}, () => {
+        if (music.on) {
+          removeMusicGesture();
+          return;
+        }
+        music.enable().then((started) => {
+          if (started) removeMusicGesture();
+        });
+      });
+    } catch (error) {
+      /* 微信桥调用失败时保留普通触摸/点击兜底 */
+    }
+  }
+  if (window.WeixinJSBridge) tryWechatAutoplay();
+  else document.addEventListener('WeixinJSBridgeReady', tryWechatAutoplay, { once: true });
   music.enable().then((started) => {
     if (!started) armMusicGesture();
   });

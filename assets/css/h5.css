@@ -82,6 +82,12 @@ body.h5 {
 .h5 .header-actions { gap: 8px; }
 .h5 .music-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
 .h5 .music-btn__label { display: none; }
+.h5 .music-btn.is-loading,
+.h5 .music-btn.is-blocked,
+.h5 .music-btn.is-error { width: auto; padding: 0 12px; gap: 7px; }
+.h5 .music-btn.is-loading .music-btn__cue,
+.h5 .music-btn.is-blocked .music-btn__cue,
+.h5 .music-btn.is-error .music-btn__cue { display: inline; font-size: .62rem; }
 
 .h5 .progress {
   right: max(0px, calc(50% - 240px));

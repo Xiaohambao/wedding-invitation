@@ -18,9 +18,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://xiaohambao.github.io/wedding-invitation/">
   <link rel="preload" as="image" href="assets/photos/2V5A3619.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://gcore.jsdelivr.net">
   <link rel="stylesheet" href="assets/fonts/noto.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20270101-loop">
-  <link rel="stylesheet" href="assets/css/h5.css?v=20270101-loop">
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101-musicfix">
+  <link rel="stylesheet" href="assets/css/h5.css?v=20270101-musicfix">
   <script>document.documentElement.classList.add('js');</script>
   <noscript>
     <style>
@@ -83,6 +84,7 @@
         <button class="music-btn" id="musicToggle" type="button" aria-label="背景音乐" aria-pressed="false" title="开启背景音乐">
           <span class="music-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="music-btn__label">MUSIC</span>
+          <span class="music-btn__cue" aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -485,7 +487,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <audio id="bgMusic" src="assets/audio/golden-light-loop.m4a" loop preload="auto" aria-hidden="true"></audio>
-  <script src="assets/js/app.js?v=20270101-loop"></script>
+  <audio id="bgMusic" loop preload="auto" aria-hidden="true"></audio>
+  <script src="assets/js/app.js?v=20270101-musicfix"></script>
 </body>
 </html>

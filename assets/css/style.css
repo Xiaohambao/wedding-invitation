@@ -366,6 +366,34 @@ section[id] { scroll-margin-top: 82px; }
 .music-btn.is-on .music-btn__bars i:nth-child(3) { animation-delay: -.2s; }
 .music-btn.is-on .music-btn__bars i:nth-child(4) { animation-delay: -.5s; }
 .music-btn__label { font-family: var(--font-en); font-size: .58rem; font-weight: 600; letter-spacing: .18em; }
+.music-btn__cue {
+  position: relative;
+  z-index: 1;
+  display: none;
+  font-family: var(--font-cn);
+  font-size: .63rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.music-btn.is-loading,
+.music-btn.is-blocked,
+.music-btn.is-error { gap: 7px; padding-right: 12px; padding-left: 12px; }
+.music-btn.is-loading .music-btn__label,
+.music-btn.is-blocked .music-btn__label,
+.music-btn.is-error .music-btn__label { display: none; }
+.music-btn.is-loading .music-btn__cue,
+.music-btn.is-blocked .music-btn__cue,
+.music-btn.is-error .music-btn__cue { display: inline; }
+.music-btn.is-blocked { border-color: rgba(220, 189, 132, .5); background: rgba(220, 189, 132, .06); }
+.music-btn.is-blocked .music-btn__cue { color: var(--gold-light); }
+.music-btn.is-error { border-color: rgba(224, 170, 141, .52); color: #f0d3bc; }
+.music-btn.is-loading .music-btn__bars i { opacity: .65; animation: musicBars 1.4s ease-in-out infinite; }
+.music-btn.is-loading .music-btn__bars i:nth-child(1) { animation-delay: -.2s; }
+.music-btn.is-loading .music-btn__bars i:nth-child(2) { animation-delay: -.6s; }
+.music-btn.is-loading .music-btn__bars i:nth-child(3) { animation-delay: -.1s; }
+.music-btn.is-loading .music-btn__bars i:nth-child(4) { animation-delay: -.45s; }
 
 /* =========================================================
    HERO — 2V5A3619 (first photo)
