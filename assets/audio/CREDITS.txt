@@ -1,8 +1,15 @@
-“Heartwarming” by Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
+“Golden Light” — FreeVibeVault
+Music by FreeVibeVault via FreeVibeVault
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
 https://creativecommons.org/licenses/by/4.0/
 
-Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3
+Track page: https://freevibevault.com/track/ko9k6vvfizz87x60fzef3vcf
+License: https://freevibevault.com/license
+Original download: https://cdn.freevibevault.com/2025/08/8e7f225a-d15a-49c2-866e-c367204ea17a.mp3
 
-Edits for this project: trimmed to 70.2 seconds, fade-in/fade-out added for looping,
-loudness adjusted, embedded cover art removed, re-encoded to 128 kbps MP3.
+File used in this project: golden-light.mp3 — the original download, unmodified
+(3:49, 170 kbps MP3). SHA-256: 70d9d212ecc863852ede9b145eee48452fef36b026653574cc3c7726ded1ca8b
+
+Note: the MP3's embedded ID3 “contributing artist” field reads “karma_mobi”.
+The official attribution on the FreeVibeVault track page is
+“Music by FreeVibeVault via FreeVibeVault”.

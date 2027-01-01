@@ -8,7 +8,8 @@
 - **时间**：17:58（下午 5 点 58 分）；16:58 恭候入席
 - **地点**：南海樽鲜（温州商会大厦店）· 平湖市当湖街道胜利路温州商会大厦 C 幢
 - **导航**：页面内「高德地图导航」按钮直接打开高德地图路线规划（当前定位 → 宴会地点）
-- **背景音乐**：*Heartwarming* — Kevin MacLeod（CC BY 4.0 许可，已在页脚署名）
+- **背景音乐**：*Golden Light* — FreeVibeVault（CC BY 4.0 许可，已在页脚署名）
+- **宾客回执**：填写宾客姓名与出席人数后，通过 sendm8 邮件通知发送到新人邮箱；宾客无需注册或登录
 
 ![手机版首屏预览](preview.jpg)
 
@@ -48,7 +49,8 @@ const CONFIG = {
   venueShort: '平湖 · 南海樽鲜',
   venueNote: '平湖市当湖街道胜利路温州商会大厦C幢',
   addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢',
-  amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,...'
+  amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,...',
+  rsvpEndpoint: 'https://sendm8.com/f/你的回执邮箱'   // 宾客回执发送到 sendm8，再邮件通知
 };
 ```
 
@@ -59,6 +61,7 @@ const CONFIG = {
 - 「恭候入席」时间自动设为典礼前 1 小时（当前 16:58）；
 - 所有姓名、地点、落款、页脚会自动更新；
 - 高德地图链接集中在 `CONFIG.amapUrl`，页面上的两个导航入口会自动同步；
+- 回执通知邮箱同时写在 `CONFIG.rsvpEndpoint` 与 `index.html` 中 `#rsvpForm` 的 `action` 属性里；更换邮箱或表单端点时请同步修改两处；
 - 如果改动后的姓名或地址包含字体子集中没有的生僻字，浏览器会自动回退到系统宋体；可重新生成 `assets/fonts/noto-serif-sc-subset.woff2` 以保持字形统一；
 - 分享封面 `assets/og-cover.jpg` 内也写入了当前婚期与姓名，正式使用前若信息有变，请同步替换该图片。
 
@@ -80,25 +83,30 @@ const CONFIG = {
 3. **02 故事**：`2V5A3889.jpg` 拱形肖像。
 4. **03 婚期**：大数字日期、倒计时、邀请函、高德导航、复制地址、保存到日历、婚礼地点。
 5. **04 光影**：`2V5A3606.jpg` 与 `7.22_0004.jpg`，点击打开灯箱；旋转徽章与引言。
-6. **05 尾声**：`2V5A3761 精修.jpg`（最后），`收下这份喜悦` 花瓣爆发与 `分享请柬`。
-7. **页脚**：姓名、日期、音乐署名与回到顶部。
+6. **05 宾客回执**：宾客填写姓名与出席人数（1–30 位，含本人），提交后新郎新娘会收到邮件通知；可修改后重新提交。
+7. **06 尾声**：`2V5A3761 精修.jpg`（最后），`收下这份喜悦` 花瓣爆发与 `分享请柬`。
+8. **页脚**：姓名、日期、音乐署名与回到顶部。
 
 ## 动效与音乐
 
 - 已移除开头的火漆信封与打开动画：页面加载后直接显示首屏，原有首屏入场动效照常播放。
-- 背景音乐 *Heartwarming*（真实的钢琴/弦乐录音，非合成音）循环播放，淡入淡出：浏览器允许时打开页面即自动淡入；若被浏览器自动播放策略拦截，则在访客第一次点击、触摸或按键时开启。右上角 `MUSIC`/音符按钮可随时开关。
+- 背景音乐 *Golden Light*（钢琴与管弦乐）循环播放，淡入淡出：浏览器允许时打开页面即自动淡入；若被浏览器自动播放策略拦截，则在访客第一次点击、触摸或按键时开启。右上角 `MUSIC`/音符按钮可随时开关。
 - Canvas 实时花瓣与金粉、首屏慢推镜、文字逐字出现、滚动渐显、图片裁切揭示、照片内部视差、3D 倾斜、金色跑马灯。
 - 照片灯箱（左右方向键、`Esc`）、旋转徽章、按钮流光、收下喜悦的花瓣爆发。
 - 支持 `prefers-reduced-motion`（关闭动效但保留内容）以及无 JavaScript 的静态请柬回退。
 
 ## 背景音乐授权
 
-**Music: “Heartwarming” by Kevin MacLeod (incompetech.com)**  
-Licensed under Creative Commons: By Attribution 4.0 License  
+**Music: “Golden Light” by FreeVibeVault via FreeVibeVault**
+
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+
 <https://creativecommons.org/licenses/by/4.0/>
 
-- 来源：<https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3>
-- 本项目对音频做了裁剪、淡入淡出、响度调整与转码，详见 `assets/audio/CREDITS.txt`
+- 曲目页：<https://freevibevault.com/track/ko9k6vvfizz87x60fzef3vcf>
+- 许可说明：<https://freevibevault.com/license>
+- 本项目使用下载的原始音频文件 `assets/audio/golden-light.mp3`（3:49，未做裁剪或转码），详见 `assets/audio/CREDITS.txt`
+- 曲目页指定署名为“Music by FreeVibeVault via FreeVibeVault”；MP3 内嵌的 contributing artist 标签为 `karma_mobi`，页脚按曲目页的官方署名展示
 - 许可要求署名，页脚已保留音乐署名与许可链接；如果不想展示署名，请更换为无需署名的音乐并删除页脚署名。
 
 ## 照片顺序
@@ -128,7 +136,7 @@ wedding-invitation/
     ├── js/
     │   └── app.js                  配置 + 全部交互与动效
     ├── audio/
-    │   ├── heartwarming.mp3        背景音乐（70.2 秒循环版本）
+    │   ├── golden-light.mp3        背景音乐（3:49 原始下载文件）
     │   └── CREDITS.txt             音乐来源与编辑说明
     ├── photos/                     5 张照片
     └── fonts/
@@ -140,7 +148,9 @@ wedding-invitation/
 
 ## 说明
 
-- 无第三方 JS 依赖，字体、图片、音乐均已本地化，离线也能完整打开。
-- 本页没有后端，也未内置真实 RSVP 登记：`收下这份喜悦` 是花瓣与祝语反馈；`保存婚期至日历` 会真实下载 `.ics` 文件（含前一天提醒）；`分享请柬` 使用系统分享或复制链接；`高德地图导航` 打开高德地图路线规划。
+- 无第三方 JS 依赖，字体、图片、音乐均已本地化，离线也能打开页面；宾客回执需要联网提交到 sendm8。
+- 本页没有自建后端。宾客回执通过第三方静态表单服务 [sendm8](https://sendm8.com/) 发送邮件到新人邮箱，姓名与人数只用于统计席位；提交前请确认宾客知晓这一点。更换邮箱或服务时，同时修改 `index.html` 的 `#rsvpForm[action]` 与 `assets/js/app.js` 的 `CONFIG.rsvpEndpoint`。
+- sendm8 的无账号端点需要收件人确认一次；本项目当前的邮箱已完成确认，回执会直接投递。若以后更换邮箱或端点，请查收 sendm8 发来的“Confirm form submissions”邮件（也检查垃圾邮件），点击确认后才会开始投递；确认前提交的回执会被暂存，确认后补发。也可以在 <https://sendm8.com/app> 用同一邮箱登录，管理垃圾回执、导出 CSV，或接入更多通知渠道。
+- `收下这份喜悦` 是花瓣与祝语反馈；`保存婚期至日历` 会真实下载 `.ics` 文件（含前一天提醒）；`分享请柬` 使用系统分享或复制链接；`高德地图导航` 打开高德地图路线规划。
 - 正式部署到公网时，建议把 `index.html` 中的 `og:image` 改为 `assets/og-cover.jpg` 的完整 HTTPS 地址，以便微信/社交平台正确抓取分享封面。
 - 字体来源为 Google Fonts / Fontsource 的 SIL Open Font License 版本，授权文本见 `assets/fonts/licenses/`。

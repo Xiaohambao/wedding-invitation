@@ -19,8 +19,8 @@
   <link rel="canonical" href="https://xiaohambao.github.io/wedding-invitation/">
   <link rel="preload" as="image" href="assets/photos/2V5A3619.jpg" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/noto.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20270101-no-intro">
-  <link rel="stylesheet" href="assets/css/h5.css?v=20270101-no-intro">
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101-rsvp">
+  <link rel="stylesheet" href="assets/css/h5.css?v=20270101-rsvp">
   <script>document.documentElement.classList.add('js');</script>
   <noscript>
     <style>
@@ -74,6 +74,7 @@
         <a href="#story" data-nav="story">故事</a>
         <a href="#details" data-nav="details">婚期</a>
         <a href="#moments" data-nav="moments">光影</a>
+        <a href="#rsvp" data-nav="rsvp">回执</a>
         <a href="#finale" data-nav="finale">赴约</a>
       </nav>
 
@@ -347,10 +348,73 @@
         </div>
       </section>
 
+      <!-- 05 宾客回执 -->
+      <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+        <span class="rsvp__ghost" aria-hidden="true">RSVP</span>
+        <div class="shell rsvp__grid">
+          <div class="rsvp__copy">
+            <p class="eyebrow eyebrow--light reveal">05 — RSVP</p>
+            <h2 class="section-title section-title--light reveal" id="rsvpTitle" style="--delay:.06s">你的到来，<br><em>是最好的礼物。</em></h2>
+            <p class="rsvp__lead reveal" style="--delay:.13s">喜宴已备，盼与你同席。<br>请留下姓名与出席人数，让我们为你留好位置。</p>
+            <p class="rsvp__signature reveal" style="--delay:.2s"><i aria-hidden="true"></i><span>一封回执 · 为你留席</span><i aria-hidden="true"></i></p>
+          </div>
+
+          <div class="rsvp-card reveal" style="--delay:.14s">
+            <div class="rsvp-card__inner">
+              <div class="rsvp-card__head">
+                <span class="rsvp-card__seal" aria-hidden="true">囍</span>
+                <div class="rsvp-card__heading">
+                  <p class="rsvp-card__kicker">KINDLY REPLY</p>
+                  <h3 class="rsvp-card__title">宾客回执</h3>
+                </div>
+                <span class="rsvp-card__no" aria-hidden="true">No. 05</span>
+              </div>
+
+              <form class="rsvp-form" id="rsvpForm" action="https://sendm8.com/f/13758082171@163.com" method="POST">
+                <input type="hidden" name="_subject" id="rsvpSubject" value="婚礼回执｜周晨涛 &amp; 杜镓妍">
+                <div class="rsvp-field">
+                  <label class="rsvp-field__label" for="rsvpName">宾客姓名 <small>请填写真实姓名</small></label>
+                  <input class="rsvp-input" id="rsvpName" name="name" type="text" maxlength="30" autocomplete="name" placeholder="例如：陈先生" required>
+                </div>
+                <div class="rsvp-field">
+                  <label class="rsvp-field__label" for="rsvpGuests">出席人数 <small>含本人</small></label>
+                  <div class="rsvp-stepper">
+                    <button class="rsvp-stepper__btn" type="button" data-guest-step="-1" aria-label="减少一位宾客">−</button>
+                    <div class="rsvp-stepper__center">
+                      <input class="rsvp-stepper__value" id="rsvpGuests" name="guests" type="number" value="1" min="1" max="30" step="1" inputmode="numeric" required>
+                      <span>位</span>
+                    </div>
+                    <button class="rsvp-stepper__btn" type="button" data-guest-step="1" aria-label="增加一位宾客">＋</button>
+                  </div>
+                </div>
+                <button class="btn rsvp-submit" id="rsvpSubmit" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+                  <span class="btn__label" id="rsvpSubmitLabel">提交回执</span>
+                </button>
+                <p class="rsvp-form__note">回执仅用于统计席位，提交后新郎新娘会收到通知。</p>
+                <p class="rsvp-form__status" id="rsvpStatus" role="status" aria-live="polite"></p>
+                <div class="rsvp-form__hp" aria-hidden="true">
+                  <label>请勿填写此项<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+                </div>
+              </form>
+
+              <div class="rsvp-success" id="rsvpSuccess" tabindex="-1" hidden>
+                <span class="rsvp-success__seal" aria-hidden="true">囍</span>
+                <p class="rsvp-success__eyebrow">RECEIVED WITH JOY</p>
+                <h3>回执已收到</h3>
+                <p class="rsvp-success__summary"><strong id="rsvpSuccessName"></strong> · <span id="rsvpSuccessGuests"></span> 位</p>
+                <p class="rsvp-success__text">谢谢你，期待在平湖与你相见。</p>
+                <button class="rsvp-success__edit" id="rsvpEdit" type="button">修改回执</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 06 尾声 · 2V5A3761 精修 放最后 -->
       <section class="finale" id="finale">
         <div class="finale__copy">
-          <p class="eyebrow eyebrow--light reveal">05 — SEE YOU THERE</p>
+          <p class="eyebrow eyebrow--light reveal">06 — SEE YOU THERE</p>
           <p class="finale__script reveal" style="--delay:.06s" aria-hidden="true">Forever begins today</p>
           <h2 class="finale__title split-heading" aria-label="余生很长，请多指教">
             <span class="split-line" data-split aria-hidden="true">余生很长，</span>
@@ -392,7 +456,8 @@
         <div class="footer__line" aria-hidden="true"></div>
         <p class="footer__small">WITH ALL OUR LOVE · MADE FOR YOU</p>
         <p class="footer__music">
-          Music · <a href="https://incompetech.com/" target="_blank" rel="noopener">“Heartwarming” by Kevin MacLeod</a>
+          Music · <a href="https://freevibevault.com/track/ko9k6vvfizz87x60fzef3vcf" target="_blank" rel="noopener">“Golden Light” by FreeVibeVault</a>
+          via <a href="https://freevibevault.com/" target="_blank" rel="noopener">FreeVibeVault</a>
           · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
         </p>
         <button class="to-top" id="toTop" type="button">回到顶部 <span aria-hidden="true">↑</span></button>
@@ -420,7 +485,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <audio id="bgMusic" src="assets/audio/heartwarming.mp3" loop preload="auto" aria-hidden="true"></audio>
-  <script src="assets/js/app.js?v=20270101-no-intro"></script>
+  <audio id="bgMusic" src="assets/audio/golden-light.mp3" loop preload="auto" aria-hidden="true"></audio>
+  <script src="assets/js/app.js?v=20270101-rsvp"></script>
 </body>
 </html>

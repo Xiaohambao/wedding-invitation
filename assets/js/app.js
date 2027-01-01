@@ -18,7 +18,8 @@
     venueShort: '平湖 · 南海樽鲜',
     venueNote: '平湖市当湖街道胜利路温州商会大厦C幢',
     addressCopy: '平湖市南海樽鲜（温州商会大厦店），平湖市当湖街道胜利路温州商会大厦C幢',
-    amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,%E5%B9%B3%E6%B9%96%E5%B8%82%E5%8D%97%E6%B5%B7%E6%A8%BD%E9%B2%9C%28%E6%B8%A9%E5%B7%9E%E5%95%86%E4%BC%9A%E5%A4%A7%E5%8E%A6%E5%BA%97%29&mode=car&policy=1&src=wedding-invitation&coordinate=gaode&callnative=1'
+    amapUrl: 'https://uri.amap.com/navigation?to=121.0225738,30.6778696,%E5%B9%B3%E6%B9%96%E5%B8%82%E5%8D%97%E6%B5%B7%E6%A8%BD%E9%B2%9C%28%E6%B8%A9%E5%B7%9E%E5%95%86%E4%BC%9A%E5%A4%A7%E5%8E%A6%E5%BA%97%29&mode=car&policy=1&src=wedding-invitation&coordinate=gaode&callnative=1',
+    rsvpEndpoint: 'https://sendm8.com/f/13758082171@163.com'   // sendm8 表单端点：回执会发送到该邮箱
   };
 
   /* -------------------------------------------------------
@@ -449,7 +450,7 @@
   if (!reduceMotion) ensurePetals();
 
   /* -------------------------------------------------------
-     9. 背景音乐 · “Heartwarming” by Kevin MacLeod (CC BY 4.0)
+     9. 背景音乐 · “Golden Light” by FreeVibeVault (CC BY 4.0)
      ------------------------------------------------------- */
   class BackgroundMusic {
     constructor(button, audio) {
@@ -625,7 +626,7 @@
 
   // 当前栏目高亮
   const navLinks = new Map($$('.nav a[data-nav]').map((link) => [link.dataset.nav, link]));
-  const sectionIds = ['invitation', 'story', 'details', 'moments', 'finale'];
+  const sectionIds = ['invitation', 'story', 'details', 'moments', 'rsvp', 'finale'];
   function setActiveSection(id) {
     navLinks.forEach((link, key) => {
       const active = key === id;
@@ -966,7 +967,149 @@
   }
 
   /* -------------------------------------------------------
-     15. 动效偏好变化时同步
+     15. 宾客回执 · 通过 sendm8 把姓名与人数发送到新人邮箱
+     ------------------------------------------------------- */
+  const rsvpForm = document.getElementById('rsvpForm');
+  if (rsvpForm) {
+    const rsvpName = document.getElementById('rsvpName');
+    const rsvpGuests = document.getElementById('rsvpGuests');
+    const rsvpSubject = document.getElementById('rsvpSubject');
+    const rsvpSubmit = document.getElementById('rsvpSubmit');
+    const rsvpSubmitLabel = document.getElementById('rsvpSubmitLabel');
+    const rsvpStatus = document.getElementById('rsvpStatus');
+    const rsvpSuccess = document.getElementById('rsvpSuccess');
+    const rsvpSuccessName = document.getElementById('rsvpSuccessName');
+    const rsvpSuccessGuests = document.getElementById('rsvpSuccessGuests');
+    const rsvpEdit = document.getElementById('rsvpEdit');
+    const rsvpHoneypot = rsvpForm.querySelector('[name="_gotcha"]');
+    const stepButtons = $$('[data-guest-step]', rsvpForm);
+    const rsvpEndpoint = CONFIG.rsvpEndpoint || rsvpForm.action;
+    const guestMin = Number(rsvpGuests.min) || 1;
+    const guestMax = Number(rsvpGuests.max) || 30;
+    let rsvpSending = false;
+
+    function setRsvpStatus(message) {
+      rsvpStatus.textContent = message;
+    }
+
+    function syncStepButtons() {
+      const value = Number(rsvpGuests.value);
+      stepButtons.forEach((button) => {
+        const step = Number(button.dataset.guestStep);
+        button.disabled = (step < 0 && value <= guestMin) || (step > 0 && value >= guestMax);
+      });
+    }
+
+    function stepGuests(delta) {
+      const current = Number(rsvpGuests.value);
+      const base = Number.isFinite(current) ? Math.round(current) : 1;
+      rsvpGuests.value = String(clamp(base + delta, guestMin, guestMax));
+      rsvpGuests.setCustomValidity('');
+      syncStepButtons();
+    }
+
+    function showRsvpSuccess(name, guests) {
+      rsvpSuccessName.textContent = name;
+      rsvpSuccessGuests.textContent = String(guests);
+      rsvpStatus.textContent = '';
+      rsvpForm.hidden = true;
+      rsvpSuccess.hidden = false;
+      rsvpSuccess.focus({ preventScroll: true });
+    }
+
+    stepButtons.forEach((button) => {
+      button.addEventListener('click', () => stepGuests(Number(button.dataset.guestStep)));
+    });
+
+    rsvpName.addEventListener('input', () => {
+      rsvpName.setCustomValidity('');
+      setRsvpStatus('');
+    });
+    rsvpGuests.addEventListener('input', () => {
+      rsvpGuests.setCustomValidity('');
+      setRsvpStatus('');
+      syncStepButtons();
+    });
+
+    rsvpEdit.addEventListener('click', () => {
+      rsvpSuccess.hidden = true;
+      rsvpForm.hidden = false;
+      rsvpSubmit.disabled = false;
+      rsvpSubmit.removeAttribute('aria-busy');
+      rsvpSubmitLabel.textContent = '重新提交回执';
+      setRsvpStatus('');
+      rsvpSuccessName.textContent = '';
+      rsvpSuccessGuests.textContent = '';
+      rsvpName.focus({ preventScroll: true });
+      rsvpName.select();
+    });
+
+    rsvpForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (rsvpSending) return;
+
+      const name = rsvpName.value.trim().replace(/\s+/g, ' ');
+      const guests = Number(rsvpGuests.value);
+      rsvpName.value = name;
+      rsvpName.setCustomValidity(name ? '' : '请填写宾客姓名');
+      rsvpGuests.setCustomValidity(
+        Number.isInteger(guests) && guests >= guestMin && guests <= guestMax
+          ? ''
+          : `出席人数请填写 ${guestMin}–${guestMax} 的整数`
+      );
+      if (!rsvpForm.reportValidity()) return;
+
+      // 蜜罐字段被填写时直接“成功”，不给自动脚本发送回执的机会。
+      if (rsvpHoneypot && rsvpHoneypot.value.trim()) {
+        showRsvpSuccess(name, guests);
+        return;
+      }
+
+      rsvpSending = true;
+      setRsvpStatus('');
+      rsvpSubmit.disabled = true;
+      rsvpSubmit.setAttribute('aria-busy', 'true');
+      rsvpSubmitLabel.textContent = '正在送来回执…';
+      rsvpSubject.value = `婚礼回执｜${name} · ${guests}位`;
+
+      try {
+        const formData = new FormData(rsvpForm);
+        formData.set('name', name);
+        formData.set('guests', String(guests));
+        const response = await fetch(rsvpEndpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData
+        });
+        let result = null;
+        try { result = await response.json(); } catch (error) { /* 非 JSON 错误响应 */ }
+        if (!response.ok || !result || result.ok !== true) {
+          const code = result && result.error && result.error.code;
+          if (code === 'quota_exceeded') {
+            setRsvpStatus('回执暂时无法接收，请稍后再试，或直接联系新人。');
+          } else if (response.status === 429 || code === 'rate_limited' || code === 'too_many_requests') {
+            setRsvpStatus('回执提交得有点频繁，请稍等片刻再试。');
+          } else {
+            setRsvpStatus('回执暂时没有送达，请检查网络后再试一次。');
+          }
+          return;
+        }
+        showRsvpSuccess(name, guests);
+      } catch (error) {
+        setRsvpStatus('提交失败，请检查网络后再试一次。');
+      } finally {
+        rsvpSending = false;
+        rsvpSubmit.disabled = false;
+        rsvpSubmit.removeAttribute('aria-busy');
+        if (!rsvpForm.hidden) rsvpSubmitLabel.textContent = '提交回执';
+      }
+    });
+
+    syncStepButtons();
+  }
+
+  /* -------------------------------------------------------
+     16. 动效偏好变化时同步
      ------------------------------------------------------- */
   const handleMotionPreference = (event) => {
     reduceMotion = event.matches;
