@@ -88,25 +88,6 @@ body.h5 {
   left: max(0px, calc(50% - 240px));
 }
 
-/* ---------- intro ---------- */
-.h5 .intro {
-  left: max(0px, calc(50% - 240px));
-  right: max(0px, calc(50% - 240px));
-}
-@media (min-width: 481px) {
-  .h5 .intro { box-shadow: 0 0 120px rgba(0, 0, 0, .7); }
-}
-.h5 .intro__frame { inset: 10px; }
-.h5 .intro__inner { width: 100%; gap: 14px; padding: 20px 12px; }
-.h5 .intro__eyebrow { font-size: .52rem; letter-spacing: .22em; }
-.h5 .intro__script { font-size: clamp(3rem, 16vw, 4.4rem); }
-.h5 .envelope { width: min(330px, calc(100vw - 64px)); margin-top: 2px; margin-bottom: 4px; }
-.h5 .intro__hint { gap: 8px; font-size: .66rem; letter-spacing: .16em; }
-.h5 .intro__hint span { width: 16px; }
-.h5 .intro__note { font-size: .6rem; letter-spacing: .16em; }
-.h5 .intro__skip { top: 20px; right: 22px; font-size: .66rem; }
-.h5 .intro__side { display: none; }
-
 /* ---------- hero ---------- */
 .h5 .hero {
   min-height: max(100vh, 640px);

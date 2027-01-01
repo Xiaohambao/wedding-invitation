@@ -26,9 +26,6 @@
      ------------------------------------------------------- */
   const root = document.documentElement;
   const site = document.getElementById('site');
-  const intro = document.getElementById('intro');
-  const openBtn = document.getElementById('openInvite');
-  const skipBtn = document.getElementById('skipIntro');
   const musicBtn = document.getElementById('musicToggle');
   const toastEl = document.getElementById('toast');
   const progressBar = document.getElementById('progressBar');
@@ -231,94 +228,13 @@
   }
 
   /* -------------------------------------------------------
-     7. 开场：火漆信封
+     7. 首屏直接展示（原「火漆信封」开场已移除）
      ------------------------------------------------------- */
-  const initialHash = window.location.hash;
-  let introDone = false;
-  let openingStarted = false;
-  let openTimer = 0;
-  let hideTimer = 0;
-
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
-  root.classList.add('is-locked');
-  setInert(site, true);
-  site.setAttribute('aria-hidden', 'true');
-
-  function afterOpen() {
-    root.classList.remove('is-locked');
-    const main = document.querySelector('main');
-    if (main) {
-      main.setAttribute('tabindex', '-1');
-      main.focus({ preventScroll: true });
-    }
-    if (initialHash && initialHash.length > 1) {
-      const target = document.getElementById(initialHash.slice(1));
-      if (target) {
-        window.setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }), 120);
-      }
-    }
-    updateScroll();
-  }
-
-  function activateSite() {
-    if (introDone) return;
-    introDone = true;
-    setInert(site, false);
-    site.removeAttribute('aria-hidden');
-    site.classList.add('is-revealed');
-  }
-
-  function finishIntro(immediate) {
-    window.clearTimeout(openTimer);
-    window.clearTimeout(hideTimer);
-    openingStarted = false;
-    if (!intro.classList.contains('is-leaving') && !immediate) intro.classList.add('is-leaving');
-    activateSite();
-    intro.setAttribute('aria-hidden', 'true');
-    setInert(intro, true);
-    if (immediate) {
-      intro.hidden = true;
-      afterOpen();
-      return;
-    }
-    hideTimer = window.setTimeout(() => {
-      intro.hidden = true;
-      afterOpen();
-    }, 1180);
-  }
-
-  function startOpening({ instant = false, withMusic = true } = {}) {
-    if (introDone || intro.hidden || (openingStarted && !instant)) return;
-    if (withMusic) music.enable();
-    if (instant || reduceMotion) {
-      finishIntro(true);
-      return;
-    }
-    openingStarted = true;
-    intro.classList.add('is-opening');
-    openTimer = window.setTimeout(() => finishIntro(false), 700);
-  }
-
-  openBtn.addEventListener('click', () => {
-    // Resume audio inside the user gesture for mobile browsers.
-    music.enable();
-    startOpening({ instant: false, withMusic: false });
+  // 页面打开后立即点亮首屏：标题逐字、文字与照片的入场过渡照常播放，
+  // 但不再需要点击火漆印，也没有任何开场遮罩。
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => site.classList.add('is-revealed'));
   });
-
-  skipBtn.addEventListener('click', () => {
-    window.clearTimeout(openTimer);
-    window.clearTimeout(hideTimer);
-    startOpening({ instant: true, withMusic: false });
-  });
-
-  // Put keyboard focus on the seal so Enter / Space opens the invitation.
-  window.setTimeout(() => {
-    if (!introDone && !openingStarted) {
-      const active = document.activeElement;
-      if (!active || active === document.body) openBtn.focus({ preventScroll: true });
-    }
-  }, 900);
 
   /* -------------------------------------------------------
      8. 花瓣与金粉画布
@@ -583,19 +499,28 @@
     }
 
     async enable() {
-      if (!this.audio) return;
-      if (this.on && !this.audio.paused) return;
+      if (!this.audio) return false;
+      if (this.on && !this.audio.paused) return true;
       try {
         if (!this.on) {
           try { this.audio.volume = 0; } catch (error) { /* ignore */ }
         }
         await this.audio.play();
+        if (this.audio.paused) return false;
         this.on = true;
         this.fadeTo(this.targetVolume, 1300);
         this.updateUI();
+        return true;
       } catch (error) {
+        if (!this.audio.paused) {
+          this.on = true;
+          this.fadeTo(this.targetVolume, 1300);
+          this.updateUI();
+          return true;
+        }
         this.on = false;
         this.updateUI();
+        return false;
       }
     }
 
@@ -614,6 +539,36 @@
   }
 
   const music = new BackgroundMusic(musicBtn, document.getElementById('bgMusic'));
+
+  // 已无开场点击：浏览器允许时自动淡入背景音乐；若自动播放被拦截，
+  // 则在访客第一次点击、触摸或按键时开启（音乐按钮本身的点击除外）。
+  let musicGestureBound = false;
+  function removeMusicGesture() {
+    if (!musicGestureBound) return;
+    musicGestureBound = false;
+    window.removeEventListener('pointerdown', onMusicGesture, true);
+    window.removeEventListener('touchstart', onMusicGesture, true);
+    window.removeEventListener('keydown', onMusicGesture, true);
+  }
+  function onMusicGesture(event) {
+    const target = event.target;
+    if (target instanceof Element && target.closest('#musicToggle')) {
+      removeMusicGesture();
+      return;
+    }
+    removeMusicGesture();
+    if (!music.on) music.enable();
+  }
+  function armMusicGesture() {
+    if (musicGestureBound || music.on) return;
+    musicGestureBound = true;
+    window.addEventListener('pointerdown', onMusicGesture, { capture: true, passive: true });
+    window.addEventListener('touchstart', onMusicGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', onMusicGesture, { capture: true });
+  }
+  music.enable().then((started) => {
+    if (!started) armMusicGesture();
+  });
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && music.on && music.audio && music.audio.paused) {

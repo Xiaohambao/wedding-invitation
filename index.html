@@ -19,12 +19,12 @@
   <link rel="canonical" href="https://xiaohambao.github.io/wedding-invitation/">
   <link rel="preload" as="image" href="assets/photos/2V5A3619.jpg" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/noto.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231-navfix">
-  <link rel="stylesheet" href="assets/css/h5.css?v=20261231-navfix">
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101-no-intro">
+  <link rel="stylesheet" href="assets/css/h5.css?v=20270101-no-intro">
   <script>document.documentElement.classList.add('js');</script>
   <noscript>
     <style>
-      .intro, .fx-canvas, .cursor-glow, .progress { display: none !important; }
+      .fx-canvas, .cursor-glow, .progress { display: none !important; }
       .site-header, .hero__enter, .hero__title .char, .reveal, .reveal-img, .split-heading .char { opacity: 1 !important; transform: none !important; clip-path: none !important; visibility: visible !important; }
       .site-header { position: absolute !important; }
       .hero__img { animation: none !important; transform: scale(1.04); }
@@ -58,57 +58,6 @@
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-
-  <!-- 开场信封 -->
-  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="开启婚礼请柬">
-    <div class="intro__bg" aria-hidden="true"></div>
-    <div class="intro__glow" aria-hidden="true"></div>
-    <div class="intro__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="intro__dust" aria-hidden="true">
-      <i style="--x:12%;--y:26%;--d:4.2s;--s:3px"></i>
-      <i style="--x:24%;--y:68%;--d:6.1s;--s:2px;--delay:1.2s"></i>
-      <i style="--x:36%;--y:14%;--d:5.4s;--s:2px;--delay:2s"></i>
-      <i style="--x:77%;--y:18%;--d:5.8s;--s:3px;--delay:.6s"></i>
-      <i style="--x:86%;--y:63%;--d:4.6s;--s:2px;--delay:1.7s"></i>
-      <i style="--x:66%;--y:82%;--d:6.5s;--s:2px;--delay:2.4s"></i>
-      <i style="--x:44%;--y:90%;--d:5.2s;--s:3px;--delay:.9s"></i>
-      <i style="--x:8%;--y:84%;--d:5.9s;--s:2px;--delay:2.2s"></i>
-    </div>
-    <p class="intro__side" aria-hidden="true">A CELEBRATION OF LOVE · <span data-text="year">2027</span></p>
-
-    <div class="intro__inner">
-      <p class="intro__eyebrow">TOGETHER WITH OUR FAMILIES</p>
-      <p class="intro__script">Save the Date</p>
-
-      <div class="envelope" id="envelope">
-        <div class="envelope__shadow" aria-hidden="true"></div>
-        <div class="envelope__back" aria-hidden="true"></div>
-        <div class="envelope__letter" aria-hidden="true">
-          <span class="letter__crest">囍</span>
-          <p>诚邀您<br><span>共赴一场欢喜</span></p>
-          <small>YOU ARE INVITED</small>
-        </div>
-        <div class="envelope__front" aria-hidden="true">
-          <div class="envelope__address">
-            <span>TO · 最重要的你</span>
-            <small>WITH LOVE &amp; JOY</small>
-          </div>
-        </div>
-        <div class="envelope__flap" aria-hidden="true"></div>
-        <button class="seal" id="openInvite" type="button" aria-label="打开婚礼请柬">
-          <span class="seal__rim" aria-hidden="true"></span>
-          <span class="seal__glyph" aria-hidden="true">囍</span>
-        </button>
-      </div>
-
-      <div class="intro__cta">
-        <p class="intro__hint"><span aria-hidden="true"></span>轻触火漆印，开启请柬<span aria-hidden="true"></span></p>
-        <p class="intro__note">建议开启声音 · 沉浸式阅读</p>
-      </div>
-    </div>
-
-    <button class="intro__skip" id="skipIntro" type="button">跳过开场 <span aria-hidden="true">→</span></button>
-  </div>
 
   <!-- 页面主体 -->
   <div class="site" id="site">
@@ -472,6 +421,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <audio id="bgMusic" src="assets/audio/heartwarming.mp3" loop preload="auto" aria-hidden="true"></audio>
-  <script src="assets/js/app.js?v=20261231-navfix"></script>
+  <script src="assets/js/app.js?v=20270101-no-intro"></script>
 </body>
 </html>
